@@ -113,7 +113,7 @@ journal_list <- function(list = c("all", "ft50", "ft50_2016", "ft50_2026", "utd2
     ft50_2026  = vapply(js, function(x) "ft50_2026" %in% x$lists, TRUE),
     utd24      = vapply(js, function(x) "utd24" %in% x$lists, TRUE),
     confidence = vapply(js, `[[`, "", "confidence"),
-    verified   = .jstyle_verified,
+    verified   = vapply(js, function(x) if (is.null(x$verified)) .jstyle_verified else x$verified, ""),
     stringsAsFactors = FALSE
   )
   keep <- switch(list,
@@ -228,16 +228,20 @@ print.journal_style <- function(x, ...) {
   arts <- .jstyle_artwork_families()
   if (!entry$family %in% names(fams)) stop("Unknown family: ", entry$family)
   if (!entry$artwork %in% names(arts)) stop("Unknown artwork family: ", entry$artwork)
+  fam <- fams[[entry$family]]
+  art <- arts[[entry$artwork]]
+  rules <- function(x) x[intersect(names(x), c("table", "figure"))]
   s <- .jstyle_default()
-  s <- utils::modifyList(s, fams[[entry$family]])
-  s <- utils::modifyList(s, arts[[entry$artwork]])
+  s <- utils::modifyList(s, rules(fam))
+  s <- utils::modifyList(s, rules(art))
   s <- utils::modifyList(s, entry$overrides)
   structure(
     c(list(id = entry$id, name = entry$name, abbrev = entry$abbrev,
            publisher = entry$publisher, lists = entry$lists,
            family = entry$family, artwork = entry$artwork,
-           confidence = entry$confidence, verified = .jstyle_verified,
-           caveats = entry$caveats),
+           confidence = entry$confidence,
+           verified = if (is.null(entry$verified)) .jstyle_verified else entry$verified,
+           caveats = unique(c(entry$caveats, fam$caveats, art$caveats))),
       s),
     class = c("journal_style", "list")
   )

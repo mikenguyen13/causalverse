@@ -28,14 +28,16 @@ theme_journal <- function(journal = "default", base_size = NULL, base_family = N
                           keep_title = FALSE, ...) {
   st <- journal_style(journal)
   f <- st$figure
-  if (is.null(base_size)) base_size <- max(9, f$min_font_pt)
+  if (is.null(base_size)) base_size <- min(max(9, f$min_font_pt), f$max_font_pt)
   if (is.null(base_family)) base_family <- .device_family(f$font_family)
   small <- max(f$min_font_pt, base_size - 1)
+  # ggplot2 linewidth is in units of ~2.13 pt; honour the journal's minimum line weight
+  lw <- max(0.4, if (is.null(f$min_line_pt)) 0 else f$min_line_pt / 2.13)
 
   th <- ggplot2::theme_classic(base_size = base_size, base_family = base_family) +
     ggplot2::theme(
-      axis.line        = ggplot2::element_line(colour = "black", linewidth = 0.4),
-      axis.ticks       = ggplot2::element_line(colour = "black", linewidth = 0.4),
+      axis.line        = ggplot2::element_line(colour = "black", linewidth = lw),
+      axis.ticks       = ggplot2::element_line(colour = "black", linewidth = lw),
       axis.text        = ggplot2::element_text(colour = "black", size = small),
       axis.title       = ggplot2::element_text(colour = "black", size = base_size),
       legend.position  = "bottom",
@@ -241,7 +243,8 @@ export_fig <- function(plot, filename, filepath = ".", journal = "default",
   cap <- .format_caption("figure", number, caption, st)
   cap_lines <- c(cap$text,
                  if (!is.null(notes)) paste(st$table$note_label, notes),
-                 if (!is.null(alt_text)) paste(f$alt_text_label, alt_text))
+                 if (!is.null(alt_text)) paste(sub("{label}", cap$label, f$alt_text_label, fixed = TRUE),
+                                               alt_text))
   cap_file <- file.path(filepath, paste0(filename, "_caption.txt"))
   writeLines(cap_lines, cap_file, useBytes = TRUE)
   paths <- c(paths, cap_file)

@@ -102,3 +102,36 @@ test_that("LaTeX escaping handles special characters", {
   expect_equal(causalverse:::.tex_escape("a_b & 5%"), "a\\_b \\& 5\\%")
   expect_equal(causalverse:::.tex_escape("x\\y"), "x\\textbackslash{}y")
 })
+
+test_that("ASQ uses middle-dot significance marks and symbol note markers", {
+  dot <- intToUtf8(0x00b7)
+  asq <- journal_table(models, "asq", coef_map = cmap,
+                       specific_notes = c(Manual = "First note.", Weight = "Second note."))
+  expect_true(asq$has_stars)
+  stars_used <- unique(asq$sup[nzchar(asq$sup)])
+  expect_true(any(grepl(paste0("^(", dot, ")+$"), stars_used)))
+  sig <- asq$notes[grepl("p < ", asq$notes)]
+  expect_equal(sig, paste0(dot, " p < .05; ", strrep(dot, 2), " p < .01; ", strrep(dot, 3), " p < .001."))
+  expect_true(any(startsWith(asq$notes, "* First note")))
+  expect_true(any(grepl(paste0("^", intToUtf8(0x2020), " Second note"), asq$notes)))
+})
+
+test_that("note markers cycle through symbols", {
+  m <- causalverse:::.note_marks(6, "symbols")
+  expect_equal(m[1], "*")
+  expect_equal(m[5], "**")
+  expect_equal(causalverse:::.note_marks(3), c("a", "b", "c"))
+})
+
+test_that("LaTeX superscripts map daggers and middle dots to commands", {
+  s <- intToUtf8(c(0x2020, 0x00b7, 0x00b7))
+  expect_equal(causalverse:::.tex_sup(s),
+               "\\textsuperscript{\\dag{}\\textperiodcentered{}\\textperiodcentered{}}")
+})
+
+test_that("JPE puts the source note first and significance last", {
+  jpe <- journal_table(models, "jpe", coef_map = cmap, notes = "OLS.", source = "mtcars.")$notes
+  expect_match(jpe[1], "^Source:")
+  expect_true(startsWith(jpe[2], "Note."))
+  expect_match(jpe[length(jpe)], "significance")
+})
