@@ -192,7 +192,7 @@ journal_check(p, "jm")                                     # lint before submitt
 export_fig(p, "figure1", "output/", journal = "jm", stage = "final")
 ```
 
-A weekly GitHub Action (`.github/workflows/journal-guidelines.yaml`) re-reads every guideline page behind these rules (`journal_sources()`) and opens a pull request when one changes.
+A monthly GitHub Action (`.github/workflows/journal-guidelines.yaml`) re-reads every guideline page behind these rules (`journal_sources()`) and opens a pull request when one changes.
 
 ## Citation
 

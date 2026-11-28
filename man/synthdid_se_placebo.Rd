@@ -15,14 +15,22 @@ synthdid_se_placebo(estimate, replications = 10000, seed = 1)
 \item{seed}{A numeric value for setting the random seed. Default is 1.}
 }
 \value{
-When there is a single treated unit (\code{N1 = 1}), a \strong{single numeric scalar} giving
-the placebo standard error. When there are multiple treated units (\code{N1 > 1}), a
-\strong{named numeric vector} of length \code{N1}, one standard error per treated unit.
+A named numeric vector of placebo standard errors, one for each element of
+\code{synthdid_est_per()$est}. Its length is \code{T0 + 2 * T1}, where
+\code{T0} and \code{T1} are the numbers of pre- and post-treatment periods:
+\describe{
+\item{First \code{T0 + T1} elements}{SEs of the period-by-period effects,
+named after the columns of \code{setup$Y} (the time periods). Pre-treatment
+entries are placebo SEs of the pre-period fit.}
+\item{Last \code{T1} elements}{SEs of the cumulative average effect through
+each post-treatment period, named \code{"cum_ate_<period>"}. The final
+element is the SE of the overall average treatment effect.}
+}
 
-\emph{Note}: If you have a single treated unit and pass a single
-\code{synthdid_estimate} object, the return value is a scalar (not a vector).
-This resolves the apparent discrepancy between the help page description
-("vector of SEs") and a one-treated-unit setup.
+\emph{Note}: The result is a vector even with a single treated unit and a
+single \code{synthdid_estimate} object, because it reports one SE per period,
+not one SE per estimate. For a single SE of the overall effect, take the last
+element, or use \code{sqrt(vcov(estimate, method = "placebo"))}.
 }
 \description{
 Computes placebo standard errors for synthetic difference-in-differences (DID) estimates.
@@ -32,8 +40,8 @@ to estimate the standard errors.
 }
 \details{
 The function samples from the donor (control) units to construct placebo treatments
-and estimates the standard deviation of the resulting null distribution. The return
-value is automatically simplified to a scalar for single-treated-unit designs.
+and estimates the standard deviation of the resulting null distribution, separately
+for each period-level effect returned by \code{\link{synthdid_est_per}}.
 }
 \examples{
 \dontrun{
@@ -56,9 +64,9 @@ setup <- get_balanced_panel(
   )
 estimate <- synthdid::synthdid_estimate(setup$Y, setup$N0, setup$T0)
 
-# Returns a SCALAR when N1 = 1
 se <- synthdid_se_placebo(estimate, replications = 200)
-cat("SE =", se, "\n")
+se                # one SE per period, then one per cumulative ATE
+se[length(se)]    # SE of the overall average treatment effect
 }
 }
 \references{
