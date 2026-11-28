@@ -135,3 +135,12 @@ test_that("JPE puts the source note first and significance last", {
   expect_true(startsWith(jpe[2], "Note."))
   expect_match(jpe[length(jpe)], "significance")
 })
+
+test_that("Journal of Management reports exact p-values with two decimals", {
+  jmgt <- journal_table(models, "jmgt", title = "Results", coef_map = cmap)
+  expect_false(jmgt$has_stars)
+  expect_true(any(jmgt$rowtype == "p"))
+  expect_true(any(grepl("^p = [.][0-9]{3}$", jmgt$body)))
+  expect_equal(jmgt$caption$text, "Table 1\nResults")
+  expect_equal(journal_style("jmgt")$table$digits, 2L)
+})
