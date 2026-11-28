@@ -26,6 +26,7 @@
       significance   = "stars",            # "stars", "none", "exact_p"
       stars          = c("***" = 0.01, "**" = 0.05, "*" = 0.10),
       star_note      = "sentence",         # "sentence", "inline", "stacked"
+      star_space     = "",                 # between symbol and "p <" in inline notes
       tails          = NULL,               # e.g. "two-tailed tests"
       uncertainty    = "se",               # "se", "t", "ci"
       leading_zero   = "always",           # "always", "bounded", "never"
@@ -39,7 +40,7 @@
                             position = "above"),
       notes_order    = c("general", "specific", "significance", "source"),
       note_label     = "Note:",
-      specific_marks = "letters",
+      specific_marks = "letters",          # "letters" (a, b) or "symbols" (*, dagger, ...)
       panel_label    = "Panel A",
       placement      = "either",           # "embedded", "end", "either"
       insert_marker  = NULL,
@@ -58,6 +59,7 @@
       font_family      = "sans",
       min_font_pt      = 7,
       max_font_pt      = 12,
+      min_line_pt      = 0.5,
       title_in_image   = FALSE,
       label            = "Figure",
       numbering        = "arabic",
@@ -68,7 +70,7 @@
       gray_step        = 0.2,
       max_series       = Inf,
       alt_text         = FALSE,
-      alt_text_label   = "Alt text:",
+      alt_text_label   = "Alt text:",      # "{label}" is replaced by e.g. "Figure 1"
       source_data      = FALSE,
       color_print      = "not specified"
     )
@@ -175,17 +177,28 @@
     oup = list(figure = list(
       dpi = c(line_art = 600, halftone = 300, combination = 600),
       formats_final = c("eps", "tiff", "pdf"), alt_text = TRUE)),
-    informs = list(figure = list(
-      dpi = c(line_art = 900, halftone = 300, combination = 600),
-      widths_mm = c(single = 82.5, onehalf = 124, double = 165),
-      formats_final = c("pdf", "eps", "tiff"), formats_initial = c("pdf", "png"))),
+    # INFORMS Author Portal, "Preparing Manuscript & Figure Files" (updated
+    # 2026-07-07) and "File Preparation", both read 2026-11-28.
+    informs = list(
+      figure = list(
+        dpi = c(line_art = 600, halftone = 300, combination = 600),
+        widths_mm = c(single = 82.5, onehalf = 124, double = 165),
+        formats_final = c("pdf", "eps", "tiff"), formats_initial = c("pdf", "png"),
+        grayscale = TRUE, alt_text = TRUE, alt_text_label = "{label} Alt Text:",
+        color_print = "converted to grayscale for print unless colour printing is paid"),
+      caveats = c(
+        "INFORMS figures must read in grayscale (print is grayscale by default); avoid 3D effects and background shading.",
+        "Supply alt text after each caption as 'Figure 1 Alt Text: ...'; do not use colour in tables to convey meaning.",
+        "PDF figures must be editable vectors (600 dpi or higher if raster content); EPS files at most 1 MB.")),
     tandf = list(figure = list(
       dpi = c(line_art = 1200, halftone = 300, combination = 600),
       formats_final = c("eps", "tiff", "pdf"))),
-    cambridge = list(figure = list(
-      dpi = c(line_art = 1000, halftone = 300, combination = 600),
-      formats_final = c("eps", "tiff", "pdf"), gray_range = c(0.15, 0.85),
-      gray_step = 0.15)),
+    cambridge = list(
+      figure = list(
+        dpi = c(line_art = 1000, halftone = 300, combination = 600),
+        formats_final = c("eps", "tiff", "pdf"), gray_range = c(0.15, 0.85),
+        gray_step = 0.15),
+      caveats = "Cambridge (Nov 2026): declare any AI-generated or AI-modified figure in its caption; no AI-generated decorative images."),
     chicago = list(figure = list(
       dpi = c(line_art = 1200, halftone = 300, combination = 800),
       formats_final = c("eps", "tiff"), grayscale = TRUE)),
@@ -214,10 +227,12 @@
 .jstyle_journals <- function() {
   F16 <- "ft50_2016"; F26 <- "ft50_2026"; U <- "utd24"
   j <- function(id, name, abbrev, publisher, lists, family, artwork,
-                confidence = "high", overrides = list(), caveats = character()) {
+                confidence = "high", overrides = list(), caveats = character(),
+                verified = .jstyle_verified) {
     list(id = id, name = name, abbrev = abbrev, publisher = publisher,
          lists = lists, family = family, artwork = artwork,
-         confidence = confidence, overrides = overrides, caveats = caveats)
+         confidence = confidence, overrides = overrides, caveats = caveats,
+         verified = verified)
   }
   list(
     # ---- Accounting --------------------------------------------------------
@@ -229,8 +244,11 @@
                          dpi = c(line_art = 600, halftone = 264, combination = 600))),
       "Titles, notes and alt text go in the manuscript, not in the image file."),
     j("jar", "Journal of Accounting Research", "JAR", "Wiley",
-      c(F16, F26, U), "default", "wiley", "low",
-      caveats = "Wiley author page unreadable; publisher-wide figure rules only."),
+      c(F16, F26, U), "default", "wiley", "medium",
+      list(table = list(placement = "end")),
+      c("Tables follow the references, each with its title and notes, and must be readable on their own.",
+        "Figures and tables must be editable after acceptance. No rule on stars found; figure specs are Wiley-wide."),
+      verified = "2026-11-28"),
     j("jae", "Journal of Accounting and Economics", "JAE", "Elsevier",
       c(F16, F26, U), "default", "elsevier", "low",
       caveats = "ScienceDirect guide unreadable; Elsevier-wide artwork rules only."),
@@ -297,7 +315,8 @@
       c(F16, F26), "econ", "cambridge", "high",
       list(table = list(caption = list(sep = ": "), formats = c("xlsx", "docx", "tex")),
            figure = list(caption_position = "above", panel_label = "Graph A")),
-      "Significance note must list all three levels even if unused; editable (Excel-compatible) source."),
+      "Significance note must list all three levels even if unused; editable (Excel-compatible) source.",
+      verified = "2026-11-28"),
     j("rof", "Review of Finance", "RoF", "Oxford University Press",
       c(F16, F26), "econ", "oup", "high",
       list(figure = list(color_print = "EUR 525 per printed colour figure")),
@@ -311,16 +330,28 @@
       c(F16, F26), "econ", "wiley", "medium",
       list(table = list(placement = "embedded")),
       "Live pages no longer state table/figure rules; legacy rules (Roman numerals, SEs) not enforced."),
+    # JPE "Manuscript preparation - tables" and "- artwork", read 2026-11-28.
     j("jpe", "Journal of Political Economy", "JPE", "University of Chicago Press",
-      c(F16, F26), "econ", "chicago", "medium",
-      list(table = list(note_label = "Note."), figure = list(title_in_image = FALSE)),
-      "Chicago pages blocked; rules from search excerpts."),
+      c(F16, F26), "econ", "chicago", "high",
+      list(table = list(note_label = "Note.",
+                        notes_order = c("source", "general", "specific", "significance")),
+           figure = list(title_in_image = FALSE,
+                         dpi = c(line_art = 600, halftone = 300, combination = 600),
+                         widths_mm = c(single = 114, onehalf = 114, double = 114),
+                         widths_generic = FALSE,
+                         min_font_pt = 6, max_font_pt = 8, min_line_pt = 1,
+                         panel_label = "A", formats_final = c("tiff", "eps", "pdf"))),
+      c("Tables: roman type only (no bold or italic for emphasis); horizontal rules only; notes end with a period.",
+        "Figures: one file each, at least 4.5 in wide (6x9 journal) and 300 ppi; no number, title or notes in the image.",
+        "Figure text at least 6 pt, varying by at most 2 pt; lines at least 1 pt; panels labelled A, B."),
+      verified = "2026-11-28"),
     j("qje", "Quarterly Journal of Economics", "QJE", "Oxford University Press",
       c(F16, F26), "econ", "oup", "high",
       list(table = list(numbering = "roman", placement = "end",
                         caption = list(sep = "\n", align = "center")),
            figure = list(numbering = "roman", grayscale = TRUE,
-                         color_print = "print edition is black and white"))),
+                         color_print = "print edition is black and white")),
+      verified = "2026-11-28"),
     j("restud", "Review of Economic Studies", "REStud", "Oxford University Press",
       c(F16, F26), "econ", "oup", "high",
       list(figure = list(color_print = "GBP 350 / USD 600 per printed colour image"))),
@@ -346,7 +377,9 @@
     j("misq", "MIS Quarterly", "MISQ", "MIS Research Center",
       c(F16, F26, U), "default", "default", "medium",
       list(table = list(placement = "embedded"), figure = list(font_family = "Arial")),
-      "No figure resolution/format rules found; new style-guide PDF not located."),
+      c("Tables and figures embedded after their first mention; may use 10-pt Arial or Calibri.",
+        "No figure resolution/format rules published; new style-guide PDF not located."),
+      verified = "2026-11-28"),
     j("jmis", "Journal of Management Information Systems", "JMIS", "Taylor & Francis",
       c(F16, F26), "default", "tandf", "medium",
       list(table = list(placement = "end"))),
@@ -365,15 +398,19 @@
       c(F16, F26, U), "aom", "aom", "high"),
     j("annals", "Academy of Management Annals", "AMA", "Academy of Management",
       c(F26), "aom", "aom", "high"),
+    # ASQ "Formatting Guidelines" page, read 2026-11-28.
     j("asq", "Administrative Science Quarterly", "ASQ", "SAGE",
-      c(F16, F26, U), "default", "sage", "medium",
-      list(table = list(stars = c("***" = 0.001, "**" = 0.01, "*" = 0.05),
-                        star_note = "inline", tails = "two-tailed tests",
+      c(F16, F26, U), "default", "sage", "high",
+      list(table = list(stars = c("\u00b7\u00b7\u00b7" = 0.001, "\u00b7\u00b7" = 0.01, "\u00b7" = 0.05),
+                        star_note = "inline", star_space = " ", leading_zero = "bounded",
+                        specific_marks = "symbols",
                         caption = list(sep = ". ", label_bold = TRUE),
                         placement = "end"),
            figure = list(min_font_pt = 8, grayscale = TRUE)),
-      c("ASQ advises against marking p < .10; current symbol glyphs not verified.",
-        "SAGE pages blocked; formatting-guidelines PDF (c. Dec 2025) via search.")),
+      c("Significance marks are middle dots; ASQ advises against marking p < .10 (use '+' if you must).",
+        "Table notes use *, dagger, double dagger, section sign in order; tables editable after acceptance.",
+        "Print is grayscale: use patterns as well as colour and do not refer to colours in the text."),
+      verified = "2026-11-28"),
     j("smj", "Strategic Management Journal", "SMJ", "Wiley (Strategic Management Society)",
       c(F16, F26, U), "smj", "wiley", "medium",
       list(figure = list(dpi = c(line_art = 600, halftone = 300, combination = 600))),

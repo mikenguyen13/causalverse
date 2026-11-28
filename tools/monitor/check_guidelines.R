@@ -95,7 +95,11 @@ fetch <- function(u) {
 `%||%` <- function(a, b) if (is.null(a) || length(a) == 0) b else a
 
 wayback <- function(u) {
-  api <- paste0("https://archive.org/wayback/available?url=", curl::curl_escape(u))
+  # A far-future timestamp asks for the capture closest to "now", i.e. the
+  # newest one; without it the API may return older captures on some runs,
+  # which shows up as spurious changes.
+  api <- paste0("https://archive.org/wayback/available?url=", curl::curl_escape(u),
+                "&timestamp=29991231")
   r <- tryCatch(curl::curl_fetch_memory(api, handle = curl::new_handle(useragent = ua, timeout = 60)),
                 error = function(e) NULL)
   if (is.null(r) || r$status_code != 200) return(NULL)
@@ -138,6 +142,9 @@ normalise <- function(lines) {
   # drop lines that change on every visit
   volatile <- "^(©|Copyright|Cookie|We use cookies|Skip to|Accessed|Page last|Last modified)|session|csrf"
   x <- x[!grepl(volatile, x, ignore.case = TRUE)]
+  # site furniture that changes without the guidelines changing
+  furniture <- "^(Share this page|Share on|Print this page|Back to top)$|CURRENT ISSUE|^Volume [0-9]+, Issue [0-9]+"
+  x <- x[!grepl(furniture, x, ignore.case = TRUE)]
   x[c(TRUE, x[-1] != x[-length(x)])]   # collapse consecutive duplicates
 }
 

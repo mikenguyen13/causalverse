@@ -65,7 +65,7 @@ journal_table <- function(x, journal = "default", title = NULL, number = 1,
 
   # notes, in the journal's order
   if (!is.null(specific_notes)) {
-    letters_used <- letters[seq_along(specific_notes)]
+    letters_used <- .note_marks(length(specific_notes), t$specific_marks)
     for (i in seq_along(specific_notes)) {
       hit <- tab$body == names(specific_notes)[i]
       tab$sup[hit] <- paste0(tab$sup[hit], letters_used[i])
@@ -235,7 +235,8 @@ print.journal_table <- function(x, ...) {
   txt <- switch(t$star_note,
     sentence = sprintf("%s indicate significance at the %s levels, respectively.",
                        .and_list(rev(syms)), .and_list(pct(rev(thr)))),
-    inline   = paste0(paste0(rev(syms), "p < ", vapply(rev(thr), pval, ""), collapse = "; "), "."),
+    inline   = paste0(paste0(rev(syms), if (is.null(t$star_space)) "" else t$star_space, "p < ",
+                             vapply(rev(thr), pval, ""), collapse = "; "), "."),
     stacked  = paste0(rev(syms), " p < ", vapply(rev(thr), pval, ""))
   )
   if (!is.null(t$tails)) txt[length(txt)] <- sub("\\.?$", paste0(" (", t$tails, ")."), txt[length(txt)])
@@ -379,8 +380,24 @@ print.journal_table <- function(x, ...) {
 }
 
 .tex_sup <- function(s) {
-  ifelse(!nzchar(s), "",
-         paste0("\\textsuperscript{", gsub("\u2020", "\\dag", .tex_escape(s), fixed = TRUE), "}"))
+  map <- c("\\dag{}", "\\ddag{}", "\\S{}", "\\textperiodcentered{}")
+  names(map) <- intToUtf8(c(0x2020, 0x2021, 0x00a7, 0x00b7), multiple = TRUE)
+  out <- .tex_escape(s)
+  for (k in names(map)) out <- gsub(k, map[[k]], out, fixed = TRUE)
+  ifelse(!nzchar(s), "", paste0("\\textsuperscript{", out, "}"))
+}
+
+# Markers for specific table notes: a, b, c ... or *, dagger, double dagger,
+# section sign, then doubled symbols (ASQ, Chicago style).
+.note_marks <- function(n, type = "letters") {
+  if (n < 1) return(character())
+  if (identical(type, "symbols")) {
+    base <- c("*", intToUtf8(c(0x2020, 0x2021, 0x00a7), multiple = TRUE))
+    reps <- (seq_len(n) - 1) %/% length(base) + 1
+    return(mapply(function(sym, r) strrep(sym, r), base[(seq_len(n) - 1) %% length(base) + 1], reps,
+                  USE.NAMES = FALSE))
+  }
+  letters[seq_len(n)]
 }
 
 .jt_latex <- function(x, label, caption_mode = "latex") {

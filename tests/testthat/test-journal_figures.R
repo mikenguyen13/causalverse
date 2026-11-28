@@ -80,3 +80,21 @@ test_that("export_fig accepts numeric widths in millimetres", {
   expect_equal(res$width_mm, 120)
   expect_equal(res$height_mm, 90)
 })
+
+test_that("theme_journal keeps text within the journal's font range and line weight", {
+  th <- ggplot2::theme_grey() + theme_journal("jpe")
+  f <- journal_style("jpe")$figure
+  expect_lte(ggplot2::calc_element("axis.title.x", th)$size, f$max_font_pt)
+  expect_gte(ggplot2::calc_element("axis.text.x", th)$size, f$min_font_pt)
+  expect_gte(ggplot2::calc_element("axis.line.x", th)$linewidth * 2.13, f$min_line_pt - 1e-6)
+})
+
+test_that("INFORMS alt text is labelled with the figure number", {
+  out <- file.path(tempdir(), "jf_export_informs")
+  unlink(out, recursive = TRUE)
+  suppressMessages(export_fig(base_plot() + theme_journal("mnsc"), "f5", out, journal = "mnsc",
+                              number = 2, formats = "png", alt_text = "Scatter of MPG on weight.",
+                              archive = FALSE, check = FALSE))
+  cap <- readLines(file.path(out, "f5_caption.txt"))
+  expect_true("Figure 2 Alt Text: Scatter of MPG on weight." %in% cap)
+})

@@ -66,3 +66,22 @@ test_that("every journal has at least one monitored source URL", {
 test_that("print methods run", {
   expect_output(print(journal_style("smj")), "Strategic Management Journal")
 })
+
+test_that("re-verified journals carry their own verification date", {
+  expect_equal(journal_style("jpe")$verified, "2026-11-28")
+  expect_equal(journal_style("aer")$verified, "2026-11-25")
+  jl <- journal_list()
+  expect_equal(jl$verified[jl$id == "asq"], "2026-11-28")
+})
+
+test_that("INFORMS figure rules follow the July 2026 author portal", {
+  f <- journal_style("mnsc")$figure
+  expect_true(f$grayscale)
+  expect_true(f$alt_text)
+  expect_equal(f$alt_text_label, "{label} Alt Text:")
+  expect_true(any(grepl("grayscale", journal_style("isr")$caveats)))
+})
+
+test_that("publisher-level caveats are attached to journal styles", {
+  expect_true(any(grepl("AI-generated", journal_style("jfqa")$caveats)))
+})
