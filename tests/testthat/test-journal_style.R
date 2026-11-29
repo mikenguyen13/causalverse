@@ -49,6 +49,18 @@ test_that("key journal rules are encoded", {
   expect_equal(journal_style("jbe")$figure$dpi[["line_art"]], 1200)
 })
 
+test_that("Elsevier journals carry the guide-for-authors rules", {
+  for (id in c("jae", "aos", "jfe", "obhdp", "jbv", "respol")) {
+    st <- journal_style(id)
+    expect_equal(st$confidence, "high", info = id)
+    expect_equal(st$verified, "2026-11-28", info = id)
+    expect_true(any(grepl("no vertical rules", st$caveats)), info = id)
+    expect_false(st$table$vertical_rules, info = id)
+    expect_false(st$figure$title_in_image, info = id)
+  }
+  expect_equal(journal_style("obhdp")$table$significance, "exact_p")
+})
+
 test_that("overrides merge into the style", {
   st <- journal_style("jf", table = list(digits = 2L))
   expect_equal(st$table$digits, 2L)
