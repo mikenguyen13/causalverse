@@ -46,7 +46,20 @@
     "url": "https://mikenguyen.netlify.app/"
   }
 }
-</script>
+</script><!-- cv-exp:head -->
+<style>
+.cv-box{font-size:.9em;border:1px solid var(--bs-border-color,#dee2e6);border-radius:6px;padding:.75em 1em;margin:1.5em 0 0}
+.cv-box h2,.contents .cv-box h2{font-size:1.15em;font-weight:600;margin:0 0 .5em;padding-top:0}
+.cv-box p,.cv-box ul{margin-bottom:.5em}
+.cv-box ul{padding-left:1.2em}
+.cv-box a{overflow-wrap:anywhere}
+.cv-box pre{font-size:.9em;margin-bottom:.5em;white-space:pre-wrap;overflow-wrap:anywhere}
+.cv-box details summary{cursor:pointer}
+.cv-box .cv-install img{height:20px;margin:0 .25rem .25rem 0}
+aside .cv-box{margin-top:0}
+</style>
+<!-- /cv-exp:head -->
+<link rel="canonical" href="https://mikenguyen13.github.io/causalverse/">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -87,6 +100,9 @@
     <li><a class="dropdown-item" href="articles/k_hte.html">10. Heterogeneous Treatment Effects &amp; Causal ML</a></li>
     <li><a class="dropdown-item" href="articles/l_mediation.html">11. Causal Mediation Analysis</a></li>
     <li><a class="dropdown-item" href="articles/m_panel.html">12. Panel Data Methods</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Reporting</h6></li>
+    <li><a class="dropdown-item" href="articles/o_journal_formatting.html">13. Formatting for a Target Journal</a></li>
   </ul>
 </li>
       </ul>
@@ -94,6 +110,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/mikenguyen13/causalverse/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -268,17 +285,23 @@
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>You can install the development version of causalverse from <a href="https://github.com/mikenguyen13/causalverse" class="external-link">GitHub</a> with:</p>
+<p>Install the latest build from <a href="https://mikenguyen13.r-universe.dev/causalverse" class="external-link">R-universe</a>, which serves pre-built binaries for Windows and macOS, so nothing needs compiling:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/install.packages.html" class="external-link">install.packages</a></span><span class="op">(</span></span>
+<span>  <span class="st">"causalverse"</span>,</span>
+<span>  repos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"https://mikenguyen13.r-universe.dev"</span>, <span class="st">"https://cloud.r-project.org"</span><span class="op">)</span></span>
+<span><span class="op">)</span></span></code></pre></div>
+<p>Or install the development version from <a href="https://github.com/mikenguyen13/causalverse" class="external-link">GitHub</a> with pak:</p>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pkg_install.html" class="external-link">pkg_install</a></span><span class="op">(</span><span class="st">"mikenguyen13/causalverse"</span><span class="op">)</span></span></code></pre></div>
 <p>Or using devtools:</p>
-<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("devtools")</span></span>
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"mikenguyen13/causalverse"</span><span class="op">)</span></span></code></pre></div>
 <p>To install all optional backend packages for full functionality:</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/install_backends.html">install_backends</a></span><span class="op">(</span><span class="op">)</span>          <span class="co"># install everything</span></span>
 <span><span class="fu"><a href="reference/install_backends.html">install_backends</a></span><span class="op">(</span><span class="st">"did"</span><span class="op">)</span>     <span class="co"># install just DID packages</span></span>
 <span><span class="fu"><a href="reference/install_backends.html">install_backends</a></span><span class="op">(</span><span class="st">"rd"</span><span class="op">)</span>      <span class="co"># install just RD packages</span></span></code></pre></div>
@@ -307,8 +330,8 @@
 <div class="section level3">
 <h3 id="synthetic-difference-in-differences">Synthetic Difference-in-Differences<a class="anchor" aria-label="anchor" href="#synthetic-difference-in-differences"></a>
 </h3>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Estimate treatment effect using multiple methods</span></span>
 <span><span class="va">setup</span> <span class="op">&lt;-</span> <span class="fu">synthdid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/synthdid/man/panel.matrices.html" class="external-link">panel.matrices</a></span><span class="op">(</span><span class="fu">synthdid</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/synthdid/man/california_prop99.html" class="external-link">california_prop99</a></span><span class="op">)</span></span>
@@ -322,8 +345,8 @@
 <div class="section level3">
 <h3 id="event-study-with-publication-ready-plots">Event Study with Publication-Ready Plots<a class="anchor" aria-label="anchor" href="#event-study-with-publication-ready-plots"></a>
 </h3>
-<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Sun &amp; Abraham event study</span></span>
 <span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu">feols</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="fu">sunab</span><span class="op">(</span><span class="va">year_treated</span>, <span class="va">year</span><span class="op">)</span> <span class="op">|</span> <span class="va">id</span> <span class="op">+</span> <span class="va">year</span>, data <span class="op">=</span> <span class="va">base_stagg</span><span class="op">)</span></span>
@@ -334,8 +357,8 @@
 <div class="section level3">
 <h3 id="rd-robustness-checks">RD Robustness Checks<a class="anchor" aria-label="anchor" href="#rd-robustness-checks"></a>
 </h3>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Bandwidth sensitivity analysis</span></span>
 <span><span class="fu"><a href="reference/rd_bandwidth_sensitivity.html">rd_bandwidth_sensitivity</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df</span>, y <span class="op">=</span> <span class="st">"outcome"</span>, x <span class="op">=</span> <span class="st">"running_var"</span>, c <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
@@ -349,8 +372,8 @@
 <div class="section level3">
 <h3 id="specification-curve-analysis">Specification Curve Analysis<a class="anchor" aria-label="anchor" href="#specification-curve-analysis"></a>
 </h3>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Run all specifications and visualize</span></span>
 <span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/spec_curve.html">spec_curve</a></span><span class="op">(</span></span>
@@ -364,8 +387,8 @@
 <div class="section level3">
 <h3 id="ama-style-publication-plots">AMA-Style Publication Plots<a class="anchor" aria-label="anchor" href="#ama-style-publication-plots"></a>
 </h3>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">ggplot</span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu">aes</span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_point</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -376,6 +399,27 @@
 <span><span class="co"># Export for journal submission</span></span>
 <span><span class="fu"><a href="reference/ama_export_fig.html">ama_export_fig</a></span><span class="op">(</span>filename <span class="op">=</span> <span class="st">"figure1"</span>, filepath <span class="op">=</span> <span class="st">"output/"</span><span class="op">)</span></span></code></pre></div>
 </div>
+<div class="section level3">
+<h3 id="tables-and-figures-formatted-for-a-target-journal">Tables and Figures Formatted for a Target Journal<a class="anchor" aria-label="anchor" href="#tables-and-figures-formatted-for-a-target-journal"></a>
+</h3>
+<p><code><a href="reference/journal_style.html">journal_style()</a></code> knows the table and figure rules of the 54 journals on the FT50 (2016 and 2026 lists) and UTD24, such as whether significance stars are allowed, what goes in parentheses, leading zeros, Roman or Arabic table numbers, where tables go, column widths, minimum resolution, grayscale printing and alt text. The same models export differently for each journal:</p>
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
+<span></span>
+<span><span class="va">models</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"(1)"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">am</span>, <span class="va">mtcars</span><span class="op">)</span>, <span class="st">"(2)"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">am</span> <span class="op">+</span> <span class="va">wt</span>, <span class="va">mtcars</span><span class="op">)</span><span class="op">)</span></span>
+<span></span>
+<span><span class="fu"><a href="reference/journal_style.html">journal_style</a></span><span class="op">(</span><span class="st">"smj"</span><span class="op">)</span>                      <span class="co"># print the rules</span></span>
+<span><span class="fu"><a href="reference/export_tab.html">export_tab</a></span><span class="op">(</span><span class="va">models</span>, <span class="st">"table1"</span>, <span class="st">"output/"</span>, journal <span class="op">=</span> <span class="st">"smj"</span>,   <span class="co"># no stars, TABLE 1, Word + LaTeX</span></span>
+<span>           title <span class="op">=</span> <span class="st">"Transmission and Fuel Economy"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="reference/export_tab.html">export_tab</a></span><span class="op">(</span><span class="va">models</span>, <span class="st">"table1"</span>, <span class="st">"output/"</span>, journal <span class="op">=</span> <span class="st">"jf"</span><span class="op">)</span>    <span class="co"># stars, Table I, max 8 columns</span></span>
+<span></span>
+<span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu">ggplot</span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu">aes</span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span>, colour <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/factor.html" class="external-link">factor</a></span><span class="op">(</span><span class="va">cyl</span><span class="op">)</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span> <span class="fu">geom_point</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu">labs</span><span class="op">(</span>title <span class="op">=</span> <span class="st">"Heavier Cars Use More Fuel"</span><span class="op">)</span> <span class="op">+</span></span>
+<span>  <span class="fu"><a href="reference/scale_colour_journal.html">scale_colour_journal</a></span><span class="op">(</span><span class="st">"jm"</span><span class="op">)</span> <span class="op">+</span> <span class="fu"><a href="reference/theme_journal.html">theme_journal</a></span><span class="op">(</span><span class="st">"jm"</span><span class="op">)</span>         <span class="co"># grayscale-safe, Arial</span></span>
+<span><span class="fu"><a href="reference/journal_check.html">journal_check</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"jm"</span><span class="op">)</span>                                     <span class="co"># lint before submitting</span></span>
+<span><span class="fu"><a href="reference/export_fig.html">export_fig</a></span><span class="op">(</span><span class="va">p</span>, <span class="st">"figure1"</span>, <span class="st">"output/"</span>, journal <span class="op">=</span> <span class="st">"jm"</span>, stage <span class="op">=</span> <span class="st">"final"</span><span class="op">)</span></span></code></pre></div>
+<p>A monthly GitHub Action (<code>.github/workflows/journal-guidelines.yaml</code>) re-reads every guideline page behind these rules (<code><a href="reference/journal_sources.html">journal_sources()</a></code>) and opens a pull request when one changes.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
@@ -383,7 +427,35 @@
 <p>Nguyen, M. (2026). causalverse: The All-in-One Causal Inference Toolkit (Version 1.1.0). Zenodo. <a href="https://doi.org/10.5281/zenodo.8254063" class="external-link uri">https://doi.org/10.5281/zenodo.8254063</a>. Retrieved from <a href="https://github.com/mikenguyen13/causalverse" class="external-link uri">https://github.com/mikenguyen13/causalverse</a>.</p>
 </div>
 </div>
-  </main><aside class="col-md-3"><div class="license">
+  </main><aside class="col-md-3"><div class="use-with-your-ai-assistant">
+<h2 data-toc-skip>Use with your AI assistant</h2>
+<ul class="list-unstyled">
+<li><div class="cv-box">
+<p>
+Ask questions about this package in Claude, Cursor, VS Code, or ChatGPT, with answers that cite the section.
+</p>
+<div class="sourceCode">
+<pre><code>https://research-methods-mcp.vercel.app/mcp?src=book-causalverse</code></pre>
+</div>
+<p class="cv-install">
+<a href="https://cursor.com/en/install-mcp?name=research-methods&amp;config=eyJ1cmwiOiJodHRwczovL3Jlc2VhcmNoLW1ldGhvZHMtbWNwLnZlcmNlbC5hcHAvbWNwP3NyYz1ib29rLWNhdXNhbHZlcnNlIn0%3D" class="external-link"><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Add to Cursor"></a><a href="https://insiders.vscode.dev/redirect/mcp/install?name=research-methods&amp;config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fresearch-methods-mcp.vercel.app%2Fmcp%3Fsrc%3Dbook-causalverse%22%7D" class="external-link"><img src="https://img.shields.io/badge/VS_Code-Install_server-0098FF?logo=visualstudiocode&amp;logoColor=white" alt="Install in VS Code"></a>
+</p>
+<p>
+<a href="https://research-methods-mcp.vercel.app/" class="external-link">Setup for other clients</a>
+</p>
+</div></li>
+</ul>
+</div>
+
+<div class="links">
+<h2 data-toc-skip>Links</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/mikenguyen13/causalverse/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/mikenguyen13/causalverse/issues" class="external-link">Report a bug</a></li>
+</ul>
+</div>
+
+<div class="license">
 <h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
 <li>
@@ -412,6 +484,7 @@
 <ul class="list-unstyled">
 <li><a href="https://lifecycle.r-lib.org/articles/stages.html#stable" class="external-link"><img src="https://img.shields.io/badge/lifecycle-stable-brightgreen.svg" alt="Lifecycle: stable"></a></li>
 <li><a href="https://github.com/mikenguyen13/causalverse/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/mikenguyen13/causalverse/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://mikenguyen13.r-universe.dev/causalverse" class="external-link"><img src="https://mikenguyen13.r-universe.dev/causalverse/badges/version" alt="R-universe version"></a></li>
 <li><a href="https://www.repostatus.org/#active" class="external-link"><img src="https://www.repostatus.org/badges/latest/active.svg" alt="Project Status: Active – The project is being actively developed."></a></li>
 <li><a href="https://doi.org/10.5281/zenodo.8254063" class="external-link"><img src="https://img.shields.io/badge/DOI-10.5281%2Fzenodo.8254063-blue" alt="DOI"></a></li>
 </ul>

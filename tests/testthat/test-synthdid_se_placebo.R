@@ -26,4 +26,12 @@ test_that("synthdid_se_placebo returns a vector of double", {
   result <- synthdid_se_placebo(estimate, replications = 1000)
   
   expect_type(result[1], "double")
+
+  # One SE per period plus one per cumulative post-period ATE (issue #3)
+  T0 <- setup$T0
+  T1 <- ncol(setup$Y) - T0
+  expect_length(result, T0 + 2 * T1)
+  expect_named(result, c(colnames(setup$Y),
+                         paste0("cum_ate_", colnames(setup$Y)[-seq_len(T0)])))
+  expect_true(all(is.finite(result)))
 })

@@ -17,6 +17,8 @@ Description: A comprehensive, one-stop-shop toolkit for causal inference in R,
     Provides 80+ utility functions, 14 in-depth vignettes, and
     seamless integration with leading causal inference packages.
 License: GPL-3 | file LICENSE
+URL: https://mikenguyen13.github.io/causalverse/, https://github.com/mikenguyen13/causalverse
+BugReports: https://github.com/mikenguyen13/causalverse/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
@@ -69,6 +71,9 @@ Suggests:
     frenchdata,
     policytree,
     DoubleML,
+    mlr3,
+    mlr3learners,
+    ranger,
     bartCause,
     rdhte,
     DIDmultiplegt,
@@ -94,6 +99,8 @@ Suggests:
     mediation,
     lavaan,
     modelsummary,
+    flextable,
+    officer,
     tseries,
     DiagrammeR,
     marginaleffects,
@@ -102,6 +109,13 @@ Suggests:
     broom,
     mgcv,
     blavaan,
+    car,
+    quantreg,
+    gbm,
+    glmnet,
+    mice,
+    rpart,
+    xgboost,
     MCPanel
 Config/testthat/edition: 3
 Imports:

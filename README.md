@@ -2,7 +2,7 @@
 
 <!-- badges: start -->
 
-[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![R-CMD-check](https://github.com/mikenguyen13/causalverse/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mikenguyen13/causalverse/actions/workflows/R-CMD-check.yaml) [![Project Status: Active -- The project is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.8254063-blue)](https://doi.org/10.5281/zenodo.8254063)
+[![Lifecycle: stable](https://img.shields.io/badge/lifecycle-stable-brightgreen.svg)](https://lifecycle.r-lib.org/articles/stages.html#stable) [![R-CMD-check](https://github.com/mikenguyen13/causalverse/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mikenguyen13/causalverse/actions/workflows/R-CMD-check.yaml) [![R-universe version](https://mikenguyen13.r-universe.dev/causalverse/badges/version)](https://mikenguyen13.r-universe.dev/causalverse) [![Project Status: Active -- The project is being actively developed.](https://www.repostatus.org/badges/latest/active.svg)](https://www.repostatus.org/#active) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.8254063-blue)](https://doi.org/10.5281/zenodo.8254063)
 
 <!-- badges: end -->
 
@@ -54,7 +54,16 @@ You can cite this package as follows: "we utilized the causal inference methodol
 
 ## Installation
 
-You can install the development version of causalverse from [GitHub](https://github.com/mikenguyen13/causalverse) with:
+Install the latest build from [R-universe](https://mikenguyen13.r-universe.dev/causalverse), which serves pre-built binaries for Windows and macOS, so nothing needs compiling:
+
+``` r
+install.packages(
+  "causalverse",
+  repos = c("https://mikenguyen13.r-universe.dev", "https://cloud.r-project.org")
+)
+```
+
+Or install the development version from [GitHub](https://github.com/mikenguyen13/causalverse) with pak:
 
 ``` r
 # install.packages("pak")
@@ -163,6 +172,29 @@ ggplot(mtcars, aes(wt, mpg)) +
 # Export for journal submission
 ama_export_fig(filename = "figure1", filepath = "output/")
 ```
+
+### Tables and Figures Formatted for a Target Journal
+
+`journal_style()` knows the table and figure rules of the 54 journals on the FT50 (2016 and 2026 lists) and UTD24, such as whether significance stars are allowed, what goes in parentheses, leading zeros, Roman or Arabic table numbers, where tables go, column widths, minimum resolution, grayscale printing and alt text. The same models export differently for each journal:
+
+``` r
+library(causalverse)
+
+models <- list("(1)" = lm(mpg ~ am, mtcars), "(2)" = lm(mpg ~ am + wt, mtcars))
+
+journal_style("smj")                      # print the rules
+export_tab(models, "table1", "output/", journal = "smj",   # no stars, TABLE 1, Word + LaTeX
+           title = "Transmission and Fuel Economy")
+export_tab(models, "table1", "output/", journal = "jf")    # stars, Table I, max 8 columns
+
+p <- ggplot(mtcars, aes(wt, mpg, colour = factor(cyl))) + geom_point() +
+  labs(title = "Heavier Cars Use More Fuel") +
+  scale_colour_journal("jm") + theme_journal("jm")         # grayscale-safe, Arial
+journal_check(p, "jm")                                     # lint before submitting
+export_fig(p, "figure1", "output/", journal = "jm", stage = "final")
+```
+
+A monthly GitHub Action (`.github/workflows/journal-guidelines.yaml`) re-reads every guideline page behind these rules (`journal_sources()`) and opens a pull request when one changes.
 
 ## Citation
 
