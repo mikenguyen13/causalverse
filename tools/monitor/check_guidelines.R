@@ -4,7 +4,7 @@
 # Fetches every author-guideline / style-guide / artwork page listed in
 # inst/extdata/journal_sources.csv, reduces it to normalised text, and compares
 # it with the snapshot stored in tools/monitor/snapshots/. Changed pages get a
-# new snapshot and a diff in the report; the weekly GitHub Action
+# new snapshot and a diff in the report; the monthly GitHub Action
 # (.github/workflows/journal-guidelines.yaml) turns that into a pull request so
 # a person can update R/journal_styles_data.R.
 #

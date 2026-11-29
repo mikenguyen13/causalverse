@@ -1,0 +1,9 @@
+version: 2
+
+secret:
+  # The journal-guideline monitor commits scraped page text and MD5 content
+  # hashes (tools/monitor/state.csv). These are not credentials but trip the
+  # "Generic High Entropy Secret" detector on every bot update to PR snapshots.
+  ignored_paths:
+    - "tools/monitor/state.csv"
+    - "tools/monitor/snapshots/**"
