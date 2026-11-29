@@ -44,12 +44,18 @@ if (nzchar(only)) src <- src[src$journal_id %in% strsplit(only, ",")[[1]], ]
 urls <- unique(src$url)
 journals_for <- function(u) paste(unique(src$journal_id[src$url == u]), collapse = ", ")
 
+# state.csv records only url, slug and last_changed. Content hashes are not
+# stored: a snapshot is written with the same writeLines() call that
+# hash_text() hashes, so the committed snapshot file itself is the reference.
+# (Committed MD5 digests tripped secret scanners as "high entropy secrets".)
+state_cols <- c("url", "slug", "last_changed")
 state <- if (file.exists(state_path)) {
   utils::read.csv(state_path, stringsAsFactors = FALSE, colClasses = "character")
 } else {
-  data.frame(url = character(), slug = character(), hash = character(),
-             last_changed = character(), stringsAsFactors = FALSE)
+  data.frame(url = character(), slug = character(), last_changed = character(),
+             stringsAsFactors = FALSE)
 }
+state <- state[, state_cols, drop = FALSE]
 
 slug_for <- function(u) {
   base <- gsub("^https?://(www\\.)?", "", u)
@@ -185,13 +191,14 @@ for (k in seq_along(urls)) {
   h <- hash_text(lines)
   snap_file <- file.path(snap_dir, paste0(slug, ".txt"))
   prev <- state[state$url == u, , drop = FALSE]
-  status <- if (!nrow(prev) || !file.exists(snap_file)) "new" else if (prev$hash[1] == h) "unchanged" else "changed"
+  status <- if (!nrow(prev) || !file.exists(snap_file)) "new" else
+    if (identical(unname(tools::md5sum(snap_file)), h)) "unchanged" else "changed"
   diff <- character()
   if (status == "changed") diff <- diff_lines(readLines(snap_file, encoding = "UTF-8", warn = FALSE), lines)
   if (status %in% c("new", "changed")) {
     writeLines(lines, snap_file, useBytes = TRUE)
     state <- state[state$url != u, , drop = FALSE]
-    state <- rbind(state, data.frame(url = u, slug = slug, hash = h, last_changed = today,
+    state <- rbind(state, data.frame(url = u, slug = slug, last_changed = today,
                                      stringsAsFactors = FALSE))
   }
   results[[k]] <- data.frame(url = u, journals = journals_for(u), status = status, via = via,
