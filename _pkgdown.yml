@@ -118,9 +118,11 @@ navbar:
           href: articles/l_mediation.html
         - text: "12. Panel Data Methods"
           href: articles/m_panel.html
+        - text: "13. Moderator, Mediator, Both, or Neither?"
+          href: articles/n_third_variable_roles.html
         - text: "-------"
         - text: "Reporting"
-        - text: "13. Formatting for a Target Journal"
+        - text: "14. Formatting for a Target Journal"
           href: articles/o_journal_formatting.html
 
 articles:
@@ -143,6 +145,7 @@ articles:
       - k_hte
       - l_mediation
       - m_panel
+      - n_third_variable_roles
   - title: "Reporting"
     contents:
       - o_journal_formatting
@@ -249,6 +252,15 @@ reference:
       - mediation_analysis
       - lee_bounds
       - med_ind
+  - title: "Moderator or Mediator?"
+    desc: "Whether a third variable is a moderator, a mediator, both, or neither in a randomized experiment."
+    contents:
+      - role_test
+      - shift_test
+      - equivalence_shift
+      - role_bounds
+      - simulate_role_data
+      - role_simulation
   - title: "Robustness & Sensitivity"
     desc: "Specification curves, multiverse analysis, sensitivity plots, exclusion restriction tests."
     contents:

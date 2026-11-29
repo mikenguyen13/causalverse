@@ -20,8 +20,10 @@ jobs:
         config:
           - {os: macos-latest,   r: 'release'}
           - {os: windows-latest, r: 'release'}
-          - {os: ubuntu-latest,   r: 'devel', http-user-agent: 'release'}
-          - {os: ubuntu-latest,   r: 'release'}
+          # Pinned: ubuntu-latest is migrating to Ubuntu 26 (actions/runner-images#14748).
+          # Bump to ubuntu-26.04 once dependencies are confirmed to build there.
+          - {os: ubuntu-24.04,   r: 'devel', http-user-agent: 'release'}
+          - {os: ubuntu-24.04,   r: 'release'}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -30,7 +32,7 @@ jobs:
       _R_CHECK_CRAN_INCOMING_REMOTE_: false
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
 
       - uses: r-lib/actions/setup-pandoc@v2
 
@@ -54,4 +56,4 @@ jobs:
           upload-snapshots: true
           error-on: '"error"'
           build_args: 'c("--no-build-vignettes")'
-          args: 'c("--no-manual", "--no-vignettes")'
+          args: 'c("--no-manual", "--ignore-vignettes")'
