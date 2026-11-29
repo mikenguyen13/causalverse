@@ -100,9 +100,10 @@ aside .cv-box{margin-top:0}
     <li><a class="dropdown-item" href="articles/k_hte.html">10. Heterogeneous Treatment Effects &amp; Causal ML</a></li>
     <li><a class="dropdown-item" href="articles/l_mediation.html">11. Causal Mediation Analysis</a></li>
     <li><a class="dropdown-item" href="articles/m_panel.html">12. Panel Data Methods</a></li>
+    <li><a class="dropdown-item" href="articles/n_third_variable_roles.html">13. Moderator, Mediator, Both, or Neither?</a></li>
     <li><hr class="dropdown-divider"></li>
     <li><h6 class="dropdown-header" data-toc-skip>Reporting</h6></li>
-    <li><a class="dropdown-item" href="articles/o_journal_formatting.html">13. Formatting for a Target Journal</a></li>
+    <li><a class="dropdown-item" href="articles/o_journal_formatting.html">14. Formatting for a Target Journal</a></li>
   </ul>
 </li>
       </ul>
@@ -126,7 +127,7 @@ aside .cv-box{margin-top:0}
 <!-- badges: start -->
 
 <!-- badges: end -->
-<p><strong>causalverse</strong> is the all-in-one R toolkit for causal inference — the <em>tidyverse</em> of causal analysis. Version 1.1.0 provides 80+ utility functions, 14 in-depth vignettes, and seamless integration with 100+ backend packages, covering the full pipeline from experimental design through publication-ready reporting.</p>
+<p><strong>causalverse</strong> is the all-in-one R toolkit for causal inference — the <em>tidyverse</em> of causal analysis. Version 1.1.0 provides 80+ utility functions, 15 in-depth vignettes, and seamless integration with 100+ backend packages, covering the full pipeline from experimental design through publication-ready reporting.</p>
 <p>The package covers <strong>13 major method families</strong>:</p>
 <table class="table">
 <colgroup>
@@ -250,7 +251,7 @@ aside .cv-box{margin-top:0}
 <h2 id="vignettes">
 <a href="https://mikenguyen13.github.io/causalverse/articles/">Vignettes</a><a class="anchor" aria-label="anchor" href="#vignettes"></a>
 </h2>
-<p>14 comprehensive, journal-quality tutorials covering every major causal inference method:</p>
+<p>15 comprehensive, journal-quality tutorials covering every major causal inference method:</p>
 <ul>
 <li>
 <a href="https://mikenguyen13.github.io/causalverse/articles/a_introduction.html">0. Introduction</a> – Package overview, function index, quick-start examples</li>
@@ -280,6 +281,8 @@ aside .cv-box{margin-top:0}
 <a href="https://mikenguyen13.github.io/causalverse/articles/m_panel.html">12. Panel Data Methods</a> – FE, RE, GMM, unit roots, cross-sectional dependence</li>
 <li>
 <a href="https://mikenguyen13.github.io/causalverse/articles/n_third_variable_roles.html">13. Moderator, Mediator, Both, or Neither?</a> – Randomization and equivalence tests, gated role verdicts, priming and post-treatment bounds</li>
+<li>
+<a href="https://mikenguyen13.github.io/causalverse/articles/o_journal_formatting.html">14. Formatting Tables and Figures for a Target Journal</a> – Journal-specific tables, figures and pre-submission checks for FT50 and UTD24 journals</li>
 </ul>
 </div>
 <div class="section level2">
@@ -301,7 +304,7 @@ aside .cv-box{margin-top:0}
 <span><span class="fu">devtools</span><span class="fu">::</span><span class="fu"><a href="https://remotes.r-lib.org/reference/install_github.html" class="external-link">install_github</a></span><span class="op">(</span><span class="st">"mikenguyen13/causalverse"</span><span class="op">)</span></span></code></pre></div>
 <p>To install all optional backend packages for full functionality:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
 <span><span class="fu"><a href="reference/install_backends.html">install_backends</a></span><span class="op">(</span><span class="op">)</span>          <span class="co"># install everything</span></span>
 <span><span class="fu"><a href="reference/install_backends.html">install_backends</a></span><span class="op">(</span><span class="st">"did"</span><span class="op">)</span>     <span class="co"># install just DID packages</span></span>
 <span><span class="fu"><a href="reference/install_backends.html">install_backends</a></span><span class="op">(</span><span class="st">"rd"</span><span class="op">)</span>      <span class="co"># install just RD packages</span></span></code></pre></div>
@@ -331,7 +334,7 @@ aside .cv-box{margin-top:0}
 <h3 id="synthetic-difference-in-differences">Synthetic Difference-in-Differences<a class="anchor" aria-label="anchor" href="#synthetic-difference-in-differences"></a>
 </h3>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Estimate treatment effect using multiple methods</span></span>
 <span><span class="va">setup</span> <span class="op">&lt;-</span> <span class="fu">synthdid</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/pkg/synthdid/man/panel.matrices.html" class="external-link">panel.matrices</a></span><span class="op">(</span><span class="fu">synthdid</span><span class="fu">::</span><span class="va"><a href="https://rdrr.io/pkg/synthdid/man/california_prop99.html" class="external-link">california_prop99</a></span><span class="op">)</span></span>
@@ -346,7 +349,7 @@ aside .cv-box{margin-top:0}
 <h3 id="event-study-with-publication-ready-plots">Event Study with Publication-Ready Plots<a class="anchor" aria-label="anchor" href="#event-study-with-publication-ready-plots"></a>
 </h3>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Sun &amp; Abraham event study</span></span>
 <span><span class="va">model</span> <span class="op">&lt;-</span> <span class="fu">feols</span><span class="op">(</span><span class="va">y</span> <span class="op">~</span> <span class="fu">sunab</span><span class="op">(</span><span class="va">year_treated</span>, <span class="va">year</span><span class="op">)</span> <span class="op">|</span> <span class="va">id</span> <span class="op">+</span> <span class="va">year</span>, data <span class="op">=</span> <span class="va">base_stagg</span><span class="op">)</span></span>
@@ -358,7 +361,7 @@ aside .cv-box{margin-top:0}
 <h3 id="rd-robustness-checks">RD Robustness Checks<a class="anchor" aria-label="anchor" href="#rd-robustness-checks"></a>
 </h3>
 <div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Bandwidth sensitivity analysis</span></span>
 <span><span class="fu"><a href="reference/rd_bandwidth_sensitivity.html">rd_bandwidth_sensitivity</a></span><span class="op">(</span>data <span class="op">=</span> <span class="va">df</span>, y <span class="op">=</span> <span class="st">"outcome"</span>, x <span class="op">=</span> <span class="st">"running_var"</span>, c <span class="op">=</span> <span class="fl">0</span><span class="op">)</span></span>
@@ -373,7 +376,7 @@ aside .cv-box{margin-top:0}
 <h3 id="specification-curve-analysis">Specification Curve Analysis<a class="anchor" aria-label="anchor" href="#specification-curve-analysis"></a>
 </h3>
 <div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
 <span></span>
 <span><span class="co"># Run all specifications and visualize</span></span>
 <span><span class="va">results</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/spec_curve.html">spec_curve</a></span><span class="op">(</span></span>
@@ -388,7 +391,7 @@ aside .cv-box{margin-top:0}
 <h3 id="ama-style-publication-plots">AMA-Style Publication Plots<a class="anchor" aria-label="anchor" href="#ama-style-publication-plots"></a>
 </h3>
 <div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu">ggplot</span><span class="op">(</span><span class="va">mtcars</span>, <span class="fu">aes</span><span class="op">(</span><span class="va">wt</span>, <span class="va">mpg</span><span class="op">)</span><span class="op">)</span> <span class="op">+</span></span>
 <span>  <span class="fu">geom_point</span><span class="op">(</span><span class="op">)</span> <span class="op">+</span></span>
@@ -404,7 +407,7 @@ aside .cv-box{margin-top:0}
 </h3>
 <p><code><a href="reference/journal_style.html">journal_style()</a></code> knows the table and figure rules of the 54 journals on the FT50 (2016 and 2026 lists) and UTD24, such as whether significance stars are allowed, what goes in parentheses, leading zeros, Roman or Arabic table numbers, where tables go, column widths, minimum resolution, grayscale printing and alt text. The same models export differently for each journal:</p>
 <div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://mikenguyen13.github.io/causalverse/">causalverse</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va">causalverse</span><span class="op">)</span></span>
 <span></span>
 <span><span class="va">models</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="st">"(1)"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">am</span>, <span class="va">mtcars</span><span class="op">)</span>, <span class="st">"(2)"</span> <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm</a></span><span class="op">(</span><span class="va">mpg</span> <span class="op">~</span> <span class="va">am</span> <span class="op">+</span> <span class="va">wt</span>, <span class="va">mtcars</span><span class="op">)</span><span class="op">)</span></span>
 <span></span>

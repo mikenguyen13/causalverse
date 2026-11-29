@@ -6,7 +6,7 @@
 
 <!-- badges: end -->
 
-**causalverse** is the all-in-one R toolkit for causal inference — the *tidyverse* of causal analysis. Version 1.1.0 provides 80+ utility functions, 14 in-depth vignettes, and seamless integration with 100+ backend packages, covering the full pipeline from experimental design through publication-ready reporting.
+**causalverse** is the all-in-one R toolkit for causal inference — the *tidyverse* of causal analysis. Version 1.1.0 provides 80+ utility functions, 15 in-depth vignettes, and seamless integration with 100+ backend packages, covering the full pipeline from experimental design through publication-ready reporting.
 
 The package covers **13 major method families**:
 
@@ -35,7 +35,7 @@ You can cite this package as follows: "we utilized the causal inference methodol
 
 ## [Vignettes](https://mikenguyen13.github.io/causalverse/articles/)
 
-14 comprehensive, journal-quality tutorials covering every major causal inference method:
+15 comprehensive, journal-quality tutorials covering every major causal inference method:
 
 - [0. Introduction](https://mikenguyen13.github.io/causalverse/articles/a_introduction.html) -- Package overview, function index, quick-start examples
 - [1. Randomized Control Trials](https://mikenguyen13.github.io/causalverse/articles/d_rct.html) -- RCTs, adaptive experiments, SUTVA, interference
@@ -51,6 +51,7 @@ You can cite this package as follows: "we utilized the causal inference methodol
 - [11. Causal Mediation](https://mikenguyen13.github.io/causalverse/articles/l_mediation.html) -- ACME, ADE, SEM, moderated mediation
 - [12. Panel Data Methods](https://mikenguyen13.github.io/causalverse/articles/m_panel.html) -- FE, RE, GMM, unit roots, cross-sectional dependence
 - [13. Moderator, Mediator, Both, or Neither?](https://mikenguyen13.github.io/causalverse/articles/n_third_variable_roles.html) -- Randomization and equivalence tests, gated role verdicts, priming and post-treatment bounds
+- [14. Formatting Tables and Figures for a Target Journal](https://mikenguyen13.github.io/causalverse/articles/o_journal_formatting.html) -- Journal-specific tables, figures and pre-submission checks for FT50 and UTD24 journals
 
 ## Installation
 

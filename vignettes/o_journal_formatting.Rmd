@@ -6,7 +6,7 @@ author: "Mike Nguyen"
 date: "`r Sys.Date()`"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{13. Formatting Tables and Figures for a Target Journal}
+  %\VignetteIndexEntry{14. Formatting Tables and Figures for a Target Journal}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
