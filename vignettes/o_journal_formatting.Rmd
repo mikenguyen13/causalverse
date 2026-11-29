@@ -175,7 +175,7 @@ journal_check(p, "jm")
 
 `theme_journal()` and `scale_colour_journal()` fix both problems: gray levels 20% apart (AMA's rule), Arial, sizes in points at the printed width, and no title in the image.
 
-```{r, fig.width = 3.5, fig.height = 2.8}
+```{r, fig.width = 3.5, fig.height = 2.8, fig.alt = "Grayscale scatter plot of miles per gallon against weight for 4, 6 and 8 cylinder cars, styled for the Journal of Marketing with no title in the image; mileage falls as weight rises."}
 p_jm <- p + scale_colour_journal("jm") + theme_journal("jm")
 journal_check(p_jm, "jm")
 p_jm
@@ -183,7 +183,7 @@ p_jm
 
 For a journal that prints in colour, the scale uses viridis, whose lightness rises steadily so the groups still separate in grayscale:
 
-```{r, fig.width = 3.5, fig.height = 2.8}
+```{r, fig.width = 3.5, fig.height = 2.8, fig.alt = "The same scatter plot styled for Management Science, with viridis colours for 4, 6 and 8 cylinder cars; mileage falls as weight rises."}
 p + scale_colour_journal("mnsc") + theme_journal("mnsc")
 ```
 
