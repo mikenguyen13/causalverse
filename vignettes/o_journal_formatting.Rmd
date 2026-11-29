@@ -181,10 +181,10 @@ journal_check(p_jm, "jm")
 p_jm
 ```
 
-For a journal that prints in colour, the scale uses viridis, whose lightness rises steadily so the groups still separate in grayscale:
+For a journal with no grayscale rule, such as the *Journal of Financial Economics*, the scale uses viridis, whose lightness rises steadily so the groups still separate if the figure is printed in grayscale:
 
-```{r, fig.width = 3.5, fig.height = 2.8, fig.alt = "The same scatter plot styled for Management Science, with viridis colours for 4, 6 and 8 cylinder cars; mileage falls as weight rises."}
-p + scale_colour_journal("mnsc") + theme_journal("mnsc")
+```{r, fig.width = 3.5, fig.height = 2.8, fig.alt = "The same scatter plot styled for the Journal of Financial Economics, with viridis colours for 4, 6 and 8 cylinder cars; mileage falls as weight rises."}
+p + scale_colour_journal("jfe") + theme_journal("jfe")
 ```
 
 `export_fig()` saves at the journal's column width and resolution, in its preferred formats, and writes the caption (with the title moved out of the image), notes and alt text to a text file:
