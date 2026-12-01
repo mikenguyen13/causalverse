@@ -18,3 +18,4 @@
 ^favicon\.ico$
 ^tools$
 ^\.gitguardian\.yaml$
+^experiments$
