@@ -31,4 +31,3 @@ Placement of tables in a paper
 There are two options for the placement of tables (and figures) in a paper. The first is to embed tables in the text after each is first mentioned (or “called out”); the second is to place each table on a separate page after the reference list.
 An embedded table may take up an entire page; if the table is short, however, text may appear on the same page as the table. In that case, place the table at either the top or bottom of the page rather than in the middle. Also add one blank double-spaced line between the table and any text to improve the visual presentation.
 View the sample tables for more information on tables.
-Share this page

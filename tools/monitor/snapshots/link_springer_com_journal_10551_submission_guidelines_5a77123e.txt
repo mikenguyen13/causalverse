@@ -68,7 +68,6 @@ Article Types
 Authors are required to identify the article type of their manuscript from one of the following options:
 Original paper: A conceptual paper, literature review or empirical paper which makes an original contribution
 Review essay: A review of scholarly books and other media that advances dialogue between scholars and the public about business, ethics and society.
-Commentary: A shorter opinion piece which makes an original contribution (e.g., a rejoinder to a published paper, examination of an urgent current issue).
 Title Page
 Please make sure your title page contains the following information.
 Title
