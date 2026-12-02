@@ -49,7 +49,6 @@ the Submission Checklist for submission-specific guidelines.
 General Manuscript Information and Guidelines
 1. Authors should strive to be succinct and clear.
 • Initial submissions and revisions to all journals (except Accounting Horizons and
-Current Issues in Auditing) should not exceed 55 pages including references, figures,
 tables, and appendices. For initial submissions to Accounting Horizons, manuscripts should
 not exceed 25 pages of text and 40 pages in total (excluding title and abstract). Current
 Issues in Auditing should not exceed more than 2,500 words of text. See “Case Studies and
@@ -630,7 +629,6 @@ Publication Ethics for Academic Research policy.
 CASE STUDIES AND LEARNING STRATEGIES
 Manuscript Formatting Guidelines for Case Studies and Learning Strategies
 These guidelines pertain only to journals that publish these article types, including
-Issues in Accounting Education (IACE), Current Issues in Auditing (CIIA), Journal
 of Emerging Technologies in Accounting (JETA), Journal of Governmental &
 Nonprofit Accounting (JOGNA), Journal of Information Systems (JIS), and Journal
 of Forensic Accounting Research (JFAR).
@@ -710,7 +708,6 @@ Accounting Horizons
 The Accounting Review
 Auditing: A Journal of Practice & Theory
 Behavioral Research in Accounting
-Current Issues in Auditing
 Journal of Emerging Technologies in Accounting
 Journal of Forensic Accounting Research
 Journal of Governmental & Nonprofit Accounting

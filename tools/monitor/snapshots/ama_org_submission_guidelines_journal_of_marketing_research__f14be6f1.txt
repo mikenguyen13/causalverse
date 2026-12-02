@@ -38,7 +38,6 @@ Appendices, if any
 The purpose of the JPP&M Policy Contribution Statement is to allow authors to highlight the public policy relevance of the submitted manuscript. In the statement, the authors are asked to succinctly articulate (1) the policy conversation that the submission initiates or to which it seeks to contribute, (2) how the manuscript moves our understanding beyond existing marketing and public policy literature, and (3) what specific policy stakeholders might be impacted by the results of the inquiry and how. The Policy Contribution Statement should be submitted as part of the initial submission of a paper and will be shared with the review team. It should not exceed 300 words. The Policy Contribution Statement does not count toward the 50-page limit.
 (Optional) FILE 3: Web Appendix (see Web Appendix format guidelines)
 Please Note: No exceptions will be made for the items above. Submissions that do not follow the above guidelines will be returned for correction before they can be considered in the review process.
-Back to top
 Article Types
 Research Articles
 All AMA journals publish research articles, which can include empirical and conceptual papers. When submitting, select “New Submission” as the manuscript type and ensure you follow the guidelines on this page. For more information about the articles each journal publishes, see the individual journal pages and recently published articles.
@@ -56,13 +55,10 @@ Bridge theory and practice with strong industry and policy implications
 Outline a research agenda for the future on the topic.
 Journal of Public Policy & Marketing Policy Notes
 Policy Notes are shorter empirical papers that present exceptionally novel and important substantive findings with direct implications for a timely public policy topic. Policy Notes will feature papers with exceptionally strong length-to-contribution ratios. Standards for rigor will be the same as those for other article categories; the key difference is that Policy Notes should be findings-forward with direct and highly relevant implications for public policy. Submissions should be 4,000 words (maximum at all stages of review) not including title, abstract, keywords, footnotes, references, tables, figures, and appendices.
-Back to top
 Author Anonymity
 Your manuscript should not contain any identifying information about the authors or their universities. When referring to the location of a data collection effort, authors should only make general references to places such as a “large public university” or a “Fortune 500 company.” There is no need to disclose the geographic location of any data collection sites. Once the review process has been completed, these details will be added to the paper. Authors should cite any of their own relevant work. However, if there are anonymity concerns, authors should reach out the Editor(s) in Chief with questions.
-Back to top
 Plagiarism Check
 The AMA editorial office uses iThenticate to determine the level of plagiarism associated with a submitted manuscript. Like most journals, AMA journals view “self-plagiarism” (when authors use materials from their own published work without citation) as a form of plagiarism. Please review the guidelines available from the University of Wisconsin Writing Center (PDF) and the Department of Health & Human Services Office of Research Integrity.
-Back to top
 Readability and Language Guidelines
 AMA journal manuscripts are judged not only on the depth and scope of the ideas presented and their contributions to the field but also on their clarity. Readers of AMA journals have varied backgrounds. Thus, the following guidelines should be followed:
 Write in an interesting, readable manner with varied sentence structure, and use active voice. Use as little passive voice as possible.
@@ -78,7 +74,6 @@ It is now AMA style to provide full survey gender demographics in text. Example:
 Helpful resources on inclusive language are available from the American Psychological Association and the Conscious Style Guide, among many others.
 Use of Generative AI
 If any content is AI-generated, it must be clearly identified in the main document (e.g., in the “Methods” section) and noted in the “Acknowledgments” section of the title page. AI bots, such as ChatGPT, should not be listed as an author. For more information, see Sage’s ChatGPT and Generative AI policy.
-Back to top
 Manuscript Components
 Title
 The title should not exceed 25 words.
@@ -176,7 +171,6 @@ Please follow these guidelines for mentions of the Web Appendix in the text:
 If there is a Web Appendix, it must be mentioned in text (e.g., “for further information, see the Web Appendix”). Please refer to such appendices as “Web Appendix.” Because some appendices might appear in print and others on the Web, it is necessary to standardize this terminology to eliminate reader confusion.
 Any Web Appendix sections and Web Appendix tables/figures that are mentioned in the main text must be called out in alphanumeric order (e.g., Web Appendix E should not be mentioned in text before Web Appendices A through D). A mention of a Web Appendix in a footnote is considered to appear at the location of the note number in the text.
 AMA will provide the URL for the Web Appendix, so you do not need to include this in your paper.
-Back to top
 Accepted Manuscript Guidelines
 Upon conditional acceptance, final files should be submitted through ScholarOne. Final submissions must meet all the stylistic requirements outlined on this page.
 Upon unconditional acceptance, authors will receive an email containing a link and instructions for completing a Contributor Form. Please complete the Contributor Form agreement as soon as possible. You will receive a separate email from the AMA editorial office if any additional files or file updates are needed before we can proceed with publication. If the accepted article is published on any preprint sites (e.g., SSRN), update the preprint to link to the published paper.
@@ -199,7 +193,6 @@ Equations set apart from the text need to be numbered (1, 2, etc.). In text, ref
 Include all author names in in-text citations with up to three authors (use the first author name and “et al.” only for four or more authors).
 Include all author names in the reference list for works with up to 20 authors (with “et al.” for 21 or more authors). See reference style examples.
 Include first and last names in all references, unless the initials were used in the original reference. Also include volume, issue (season, month, or date), and full page range for all journal/periodical references. This will reduce query time considerably.
-Back to top
 Explore the AMA Journals
 Academic Journals Check out the latest information and insights from Journal of Marketing, Journal of Marketing Research, Journal of Public Policy & Marketing, Journal of International Marketing, and Journal of Interactive Marketing.
 Academic Journals
