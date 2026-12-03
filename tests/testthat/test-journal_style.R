@@ -80,7 +80,7 @@ test_that("print methods run", {
 })
 
 test_that("re-verified journals carry their own verification date", {
-  expect_equal(journal_style("jpe")$verified, "2026-11-28")
+  expect_equal(journal_style("jpe")$verified, "2026-12-02")
   expect_equal(journal_style("aer")$verified, "2026-11-25")
   jl <- journal_list()
   expect_equal(jl$verified[jl$id == "asq"], "2026-11-28")
