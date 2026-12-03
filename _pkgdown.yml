@@ -90,9 +90,9 @@ home:
           <li><strong>ChatGPT</strong> (web, paid plans): Settings → Apps → Advanced: turn on developer mode, then create a connector with the address above and no authentication.</li>
           <li><strong>Gemini</strong> (gemini.google.com): Settings → Connectors → Custom; paste the address above.</li>
           <li><strong>Le Chat, Perplexity, Copilot Studio</strong>: add a custom MCP connector with the address above and no authentication.</li>
-          <li><strong>Claude Code</strong>: `claude mcp add --transport http research-methods https://research-methods-mcp.vercel.app/mcp?src=book-causalverse`</li>
-          <li><strong>Gemini CLI</strong>: `gemini mcp add --transport http research-methods https://research-methods-mcp.vercel.app/mcp?src=book-causalverse`</li>
-          <li><strong>Codex</strong>: `codex mcp add research-methods --url https://research-methods-mcp.vercel.app/mcp?src=book-causalverse`</li>
+          <li><strong>Claude Code</strong>: `claude mcp add --transport http research-methods "https://research-methods-mcp.vercel.app/mcp?src=book-causalverse"`</li>
+          <li><strong>Gemini CLI</strong>: `gemini mcp add --transport http research-methods "https://research-methods-mcp.vercel.app/mcp?src=book-causalverse"`</li>
+          <li><strong>Codex</strong>: `codex mcp add research-methods --url "https://research-methods-mcp.vercel.app/mcp?src=book-causalverse"`</li>
           </ul>
           <p><a href="https://research-methods-mcp.vercel.app/?src=book-causalverse#setup">Windsurf, Zed, and every other assistant</a></p>
           </details>

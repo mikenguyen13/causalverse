@@ -158,9 +158,9 @@ end_block <- function(name, title, url) {
     "<li><strong>ChatGPT</strong> (web, paid plans): Settings → Apps → Advanced: turn on developer mode, then create a connector with the address above and no authentication.</li>\n",
     "<li><strong>Gemini</strong> (gemini.google.com): Settings → Connectors → Custom; paste the address above.</li>\n",
     "<li><strong>Le Chat, Perplexity, Copilot Studio</strong>: add a custom MCP connector with the address above and no authentication.</li>\n",
-    "<li><strong>Claude Code</strong>: <code>claude mcp add --transport http research-methods ", endpoint, "</code></li>\n",
-    "<li><strong>Gemini CLI</strong>: <code>gemini mcp add --transport http research-methods ", endpoint, "</code></li>\n",
-    "<li><strong>Codex</strong>: <code>codex mcp add research-methods --url ", endpoint, "</code></li>\n</ul>\n",
+    "<li><strong>Claude Code</strong>: <code>claude mcp add --transport http research-methods &quot;", endpoint, "&quot;</code></li>\n",
+    "<li><strong>Gemini CLI</strong>: <code>gemini mcp add --transport http research-methods &quot;", endpoint, "&quot;</code></li>\n",
+    "<li><strong>Codex</strong>: <code>codex mcp add research-methods --url &quot;", endpoint, "&quot;</code></li>\n</ul>\n",
     "<p><a href=\"https://research-methods-mcp.vercel.app/?src=book-causalverse#setup\">Windsurf, Zed, and every other assistant</a></p>\n</details>\n",
     "</div>\n</section>\n<!-- /cv-exp:end -->"
   )
