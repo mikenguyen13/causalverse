@@ -162,8 +162,8 @@ scale_fill_journal <- function(journal = "default", ...) {
 #' @param number Figure number, used in the caption label.
 #' @param caption Caption title. Defaults to the plot's title.
 #' @param notes Figure notes, written under the caption.
-#' @param alt_text Alt text. Required by OUP journals (RFS, RoF, QJE, REStud)
-#'   and TAR; a warning is given when it is missing.
+#' @param alt_text Alt text. Required by OUP journals (RFS, RoF, QJE, REStud),
+#'   INFORMS journals, JPE and TAR; a warning is given when it is missing.
 #' @param content `"line_art"` (charts; default), `"combination"` or
 #'   `"halftone"` (photographs). Sets the resolution of raster formats.
 #' @param dpi Override the resolution of raster formats.
