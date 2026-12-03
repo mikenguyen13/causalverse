@@ -16,7 +16,8 @@
 # - At the end of each vignette listed under `articles:` in _pkgdown.yml: "Related
 #   in other books" (from pkgdown/related.yml), "Cite this section" (APA and BibTeX
 #   with the vignette's title and URL), and "Use this package with your AI
-#   assistant" (the Research Methods Library MCP endpoint).
+#   assistant" (the Research Methods Library MCP endpoint, install buttons, and
+#   collapsed setup steps for Claude, ChatGPT, Gemini, and other assistants).
 #
 # Base R plus the yaml package (a pkgdown dependency).
 
@@ -148,11 +149,19 @@ end_block <- function(name, title, url) {
     "<details><summary>BibTeX</summary>\n<div class=\"sourceCode\"><pre><code>",
     html_escape(bibtex), "</code></pre></div>\n</details>\n</div>\n",
     "<div class=\"cv-box cv-ai\">\n<h2 data-toc-skip>Use this package with your AI assistant</h2>\n",
-    "<p>Ask questions about this package in Claude, Cursor, VS Code, or ChatGPT, with answers that cite the section.</p>\n",
+    "<p>Ask questions about this package in Claude, ChatGPT, Gemini, Copilot, Cursor, or any assistant that supports MCP, with answers that cite the section.</p>\n",
     "<div class=\"sourceCode\"><pre><code>", endpoint, "</code></pre></div>\n",
     "<p class=\"cv-install\"><a href=\"", cursor_url, "\"><img src=\"https://cursor.com/deeplink/mcp-install-dark.svg\" alt=\"Add to Cursor\"></a>",
     "<a href=\"", vscode_url, "\"><img src=\"https://img.shields.io/badge/VS_Code-Install_server-0098FF?logo=visualstudiocode&amp;logoColor=white\" alt=\"Install in VS Code\"></a></p>\n",
-    "<p><a href=\"https://research-methods-mcp.vercel.app/\">Setup for Claude, ChatGPT, and other clients</a></p>\n",
+    "<details class=\"cv-ai-more\"><summary>Set up in Claude, ChatGPT, Gemini, and others</summary>\n<ul>\n",
+    "<li><strong>Claude</strong> (web, desktop, mobile): Settings → Connectors → Add custom connector; paste the address above.</li>\n",
+    "<li><strong>ChatGPT</strong> (web, paid plans): Settings → Apps → Advanced: turn on developer mode, then create a connector with the address above and no authentication.</li>\n",
+    "<li><strong>Gemini</strong> (gemini.google.com): Settings → Connectors → Custom; paste the address above.</li>\n",
+    "<li><strong>Le Chat, Perplexity, Copilot Studio</strong>: add a custom MCP connector with the address above and no authentication.</li>\n",
+    "<li><strong>Claude Code</strong>: <code>claude mcp add --transport http research-methods ", endpoint, "</code></li>\n",
+    "<li><strong>Gemini CLI</strong>: <code>gemini mcp add --transport http research-methods ", endpoint, "</code></li>\n",
+    "<li><strong>Codex</strong>: <code>codex mcp add research-methods --url ", endpoint, "</code></li>\n</ul>\n",
+    "<p><a href=\"https://research-methods-mcp.vercel.app/?src=book-causalverse#setup\">Windsurf, Zed, and every other assistant</a></p>\n</details>\n",
     "</div>\n</section>\n<!-- /cv-exp:end -->"
   )
 }
