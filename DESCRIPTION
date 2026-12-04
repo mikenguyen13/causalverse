@@ -118,6 +118,7 @@ Suggests:
     xgboost,
     MCPanel
 Config/testthat/edition: 3
+SystemRequirements: Cargo (Rust's package manager), rustc >= 1.80
 Imports:
     ggplot2 (>= 3.4.2),
     data.table (>= 1.14.8),

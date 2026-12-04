@@ -19,3 +19,5 @@
 ^tools$
 ^\.gitguardian\.yaml$
 ^experiments$
+^src/rust/target$
+^src/\.cargo$

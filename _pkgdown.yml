@@ -197,6 +197,8 @@ reference:
       - synthdid_plot_ate
       - synthdid_se_jacknife
       - synthdid_se_placebo
+      - synthdid_estimate_fast
+      - synthdid_vcov_fast
       - panel_estimate
       - process_panel_estimate
       - sc_gap_plot
