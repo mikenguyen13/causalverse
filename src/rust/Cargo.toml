@@ -1,0 +1,16 @@
+[package]
+name = "causalverse"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+name = "causalverse"
+
+[dependencies]
+extendr-api = "0.9"
+
+[profile.release]
+lto = true
+codegen-units = 1

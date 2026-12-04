@@ -1,0 +1,30 @@
+TARGET = x86_64-pc-windows-gnu
+TARGET_DIR = ./rust/target
+LIBDIR = $(TARGET_DIR)/$(TARGET)/release
+STATLIB = $(LIBDIR)/libcausalverse.a
+PKG_LIBS = -L$(LIBDIR) -lcausalverse -lws2_32 -ladvapi32 -luserenv -lbcrypt -lntdll -lsynchronization
+
+all: $(SHLIB) rust_clean
+
+.PHONY: $(STATLIB)
+
+$(SHLIB): $(STATLIB)
+
+CARGOTMP = $(CURDIR)/.cargo
+
+# -j 2: CRAN allows at most two build jobs.
+$(STATLIB):
+	mkdir -p $(TARGET_DIR)/libgcc_mock
+	touch $(TARGET_DIR)/libgcc_mock/libgcc_eh.a
+	touch $(TARGET_DIR)/libgcc_mock/libgcc_s.a
+	export CARGO_HOME=$(CARGOTMP) && \
+	export LIBRARY_PATH="$${LIBRARY_PATH};$(CURDIR)/$(TARGET_DIR)/libgcc_mock" && \
+	export PATH="$(PATH):$(USERPROFILE)/.cargo/bin" && \
+	cargo build -j 2 --target=$(TARGET) --lib --release --manifest-path=./rust/Cargo.toml --target-dir $(TARGET_DIR)
+	rm -Rf $(CARGOTMP)
+
+rust_clean: $(SHLIB)
+	rm -Rf $(CARGOTMP) $(TARGET_DIR)
+
+clean:
+	rm -Rf $(SHLIB) $(STATLIB) $(OBJECTS) $(TARGET_DIR)
