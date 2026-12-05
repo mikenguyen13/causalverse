@@ -47,6 +47,9 @@
 #' The case of event studies. \emph{Journal of Financial Economics},
 #' 14(1), 3-31.
 #'
+#' @seealso [finance_event_study()], the front door to \pkg{eventstudyfin},
+#'   which has more models, tests and diagnostics.
+#'
 #' @examples
 #' \dontrun{
 #' # Using simulated data (see h_event_study vignette for full example)

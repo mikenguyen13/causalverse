@@ -116,7 +116,8 @@ Suggests:
     mice,
     rpart,
     xgboost,
-    MCPanel
+    MCPanel,
+    eventstudyfin
 Config/testthat/edition: 3
 SystemRequirements: Cargo (Rust's package manager), rustc >= 1.80
 Imports:
@@ -142,5 +143,6 @@ Imports:
     MASS
 Remotes:
     synth-inference/synthdid@70c1ce3eac58e28c30b67435ca377bb48baa9b8a,
-    susanathey/MCPanel
+    susanathey/MCPanel,
+    mikenguyen13/eventstudyfin
 VignetteBuilder: knitr

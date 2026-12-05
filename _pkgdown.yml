@@ -283,6 +283,7 @@ reference:
       - plot_event_coefs
       - plot_coef_comparison
       - coef_plot
+      - finance_event_study
       - event_study_finance
   - title: "Regression Discontinuity"
     desc: "RD estimation, bandwidth sensitivity, placebo tests, and assumption checks."
