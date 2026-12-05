@@ -42,7 +42,7 @@ fect, staggered, TwoWayFEWeights, didimputation}
 \item{\code{"matching"}}{MatchIt, cobalt, WeightIt, optmatch, CBPS, ebal}
 \item{\code{"sensitivity"}}{sensemakr, EValue, HonestDiD, rbounds, konfound}
 \item{\code{"rct"}}{estimatr, DeclareDesign, randomizr, ri2, grf}
-\item{\code{"event_study"}}{EventStudy, estudy2}
+\item{\code{"event_study"}}{eventstudyfin, EventStudy, estudy2}
 }
 }
 \examples{

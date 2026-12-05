@@ -29,7 +29,7 @@
 #'   \item{\code{"matching"}}{MatchIt, cobalt, WeightIt, optmatch, CBPS, ebal}
 #'   \item{\code{"sensitivity"}}{sensemakr, EValue, HonestDiD, rbounds, konfound}
 #'   \item{\code{"rct"}}{estimatr, DeclareDesign, randomizr, ri2, grf}
-#'   \item{\code{"event_study"}}{EventStudy, estudy2}
+#'   \item{\code{"event_study"}}{eventstudyfin, EventStudy, estudy2}
 #' }
 #'
 #' @return Invisibly returns a character vector of the packages that were
@@ -59,7 +59,7 @@ install_backends <- function(method = "all", quiet = FALSE) {
     matching = c("MatchIt", "cobalt", "WeightIt", "optmatch", "CBPS"),
     sensitivity = c("sensemakr", "EValue", "HonestDiD", "rbounds", "konfound"),
     rct = c("estimatr", "DeclareDesign", "randomizr", "ri2"),
-    event_study = c("EventStudy", "estudy2")
+    event_study = c("eventstudyfin", "EventStudy", "estudy2")
   )
 
   # GitHub-only packages that need special repos
@@ -67,7 +67,8 @@ install_backends <- function(method = "all", quiet = FALSE) {
     rdbounds = "francoisgerard/rdbounds/R",
     augsynth = "ebenmichael/augsynth",
     MCPanel  = "susanathey/MCPanel",
-    synthdid = "synth-inference/synthdid"
+    synthdid = "synth-inference/synthdid",
+    eventstudyfin = "mikenguyen13/eventstudyfin"
   )
 
   method <- match.arg(method, c("all", names(backend_lists)))
@@ -153,7 +154,7 @@ check_backends <- function() {
     matching = c("MatchIt", "cobalt", "WeightIt", "optmatch", "CBPS"),
     sensitivity = c("sensemakr", "EValue", "HonestDiD", "rbounds", "konfound"),
     rct = c("estimatr", "DeclareDesign", "randomizr", "ri2"),
-    event_study = c("EventStudy", "estudy2")
+    event_study = c("eventstudyfin", "EventStudy", "estudy2")
   )
 
   rows <- list()

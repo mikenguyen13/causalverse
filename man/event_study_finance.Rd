@@ -92,3 +92,7 @@ Brown, S. J., & Warner, J. B. (1985). Using daily stock returns:
 The case of event studies. \emph{Journal of Financial Economics},
 14(1), 3-31.
 }
+\seealso{
+\code{\link[=finance_event_study]{finance_event_study()}}, the front door to \pkg{eventstudyfin},
+which has more models, tests and diagnostics.
+}
