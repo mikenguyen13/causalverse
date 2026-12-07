@@ -62,7 +62,7 @@ Here's a snapshot of our method-specific vignettes:
 
 6.  **[Instrumental Variables (IV)](g_iv.html)**: Two-stage least squares estimation, weak instrument diagnostics, and IV with fixed effects.
 
-7.  **[Event Studies - Finance (EV)](h_event_study.html)**: Finance event studies measuring abnormal stock returns around corporate events (M&A, earnings announcements, etc.), including CAR, BHAR, and factor models. Note: econometric event studies (dynamic treatment effects, pre-trends) are covered in the DID vignette.
+7.  **[Event Studies (Finance)](h_event_study.html)**: Finance event studies measuring abnormal stock returns around corporate events (M&A, earnings announcements, etc.). The page gives a short CAR example with `event_study_finance()` and links to the eventstudyfin package for the full toolkit. Econometric event studies (dynamic treatment effects, pre-trends) are covered in the DID vignette.
 
 8.  **[Matching Methods](i_matching.html)**: Propensity score matching, coarsened exact matching, entropy balancing, and comprehensive balance diagnostics.
 

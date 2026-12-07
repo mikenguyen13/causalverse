@@ -92,3 +92,11 @@ Brown, S. J., & Warner, J. B. (1985). Using daily stock returns:
 The case of event studies. \emph{Journal of Financial Economics},
 14(1), 3-31.
 }
+\seealso{
+The \href{https://mikenguyen13.github.io/eventstudyfin/}{eventstudyfin}
+package for the full finance event-study toolkit: exact Patell and BMP
+statistics and the rest of its
+\href{https://mikenguyen13.github.io/eventstudyfin/reference/es_tests.html}{test statistics},
+factor models, BHAR and calendar-time portfolios. \code{\link[=did_event_study]{did_event_study()}}
+for econometric (difference-in-differences) event studies.
+}

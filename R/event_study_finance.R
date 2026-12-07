@@ -47,6 +47,13 @@
 #' The case of event studies. \emph{Journal of Financial Economics},
 #' 14(1), 3-31.
 #'
+#' @seealso The [eventstudyfin](https://mikenguyen13.github.io/eventstudyfin/)
+#'   package for the full finance event-study toolkit: exact Patell and BMP
+#'   statistics and the rest of its
+#'   [test statistics](https://mikenguyen13.github.io/eventstudyfin/reference/es_tests.html),
+#'   factor models, BHAR and calendar-time portfolios. [did_event_study()]
+#'   for econometric (difference-in-differences) event studies.
+#'
 #' @examples
 #' \dontrun{
 #' # Using simulated data (see h_event_study vignette for full example)

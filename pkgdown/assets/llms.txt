@@ -45,7 +45,7 @@ When citing a vignette, add its title and URL, for example: Section "Difference-
 - [4. Difference-in-Differences](https://mikenguyen13.github.io/causalverse/articles/c_did.html): TWFE, Callaway-Sant'Anna, Sun-Abraham, stacked DiD, pre-trend tests, and HonestDiD sensitivity
 - [5. Synthetic Controls](https://mikenguyen13.github.io/causalverse/articles/f_sc.html): building a weighted counterfactual from untreated donor units for a single treated unit, with placebo inference
 - [6. Instrumental Variables](https://mikenguyen13.github.io/causalverse/articles/g_iv.html): 2SLS, weak-instrument diagnostics, shift-share instruments, Mendelian randomization
-- [7. Event Studies (Finance)](https://mikenguyen13.github.io/causalverse/articles/h_event_study.html): abnormal returns, CAR, BHAR, and test statistics around corporate events
+- [7. Event Studies (Finance)](https://mikenguyen13.github.io/causalverse/articles/h_event_study.html): a short abnormal-return and CAR example with `event_study_finance()`, and links to the eventstudyfin package (https://mikenguyen13.github.io/eventstudyfin/) for the full finance event-study toolkit
 - [8. Matching Methods](https://mikenguyen13.github.io/causalverse/articles/i_matching.html): propensity score matching, CEM, weighting, and covariate balance diagnostics
 - [9. Sensitivity Analysis and Robustness](https://mikenguyen13.github.io/causalverse/articles/j_sensitivity.html): omitted variable bias, E-values, bounds, and specification curves
 - [10. Heterogeneous Treatment Effects and Causal ML](https://mikenguyen13.github.io/causalverse/articles/k_hte.html): causal forests, BLP, GATES, Qini curves, and double machine learning

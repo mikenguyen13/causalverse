@@ -62,7 +62,7 @@ You can cite this package as follows: "we utilized the causal inference methodol
 - [4. Difference-in-Differences](https://mikenguyen13.github.io/causalverse/articles/c_did.html) -- TWFE, CS DiD, stacked DiD, HonestDiD
 - [5. Synthetic Controls](https://mikenguyen13.github.io/causalverse/articles/f_sc.html) -- SCM, augmented SC, penalized SC, RMSPE inference
 - [6. Instrumental Variables](https://mikenguyen13.github.io/causalverse/articles/g_iv.html) -- 2SLS, Bartik, Mendelian Randomization, MTE
-- [7. Finance Event Studies](https://mikenguyen13.github.io/causalverse/articles/h_event_study.html) -- CAR, BHAR, wealth effects, intraday
+- [7. Finance Event Studies](https://mikenguyen13.github.io/causalverse/articles/h_event_study.html) -- Abnormal returns and CARs with `event_study_finance()`, and where to find the full toolkit in eventstudyfin
 - [8. Matching Methods](https://mikenguyen13.github.io/causalverse/articles/i_matching.html) -- PSM, CEM, genetic matching, entropy balancing
 - [9. Sensitivity Analysis](https://mikenguyen13.github.io/causalverse/articles/j_sensitivity.html) -- OVB, E-values, Manski bounds, spec curves
 - [10. Heterogeneous Treatment Effects](https://mikenguyen13.github.io/causalverse/articles/k_hte.html) -- Causal forests, BLP, GATES, Qini, DML
