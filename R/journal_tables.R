@@ -253,7 +253,7 @@ print.journal_table <- function(x, ...) {
 
 .jt_tidy_one <- function(m, conf_level) {
   if (is.data.frame(m)) {
-    df <- m
+    df <- as.data.frame(m) # tibbles warn on `$` for absent columns
     nm <- names(df)
     nm[nm == "std.error"] <- "std_error"; nm[nm == "p.value"] <- "p_value"
     nm[nm == "conf.low"] <- "ci_lower"; nm[nm == "conf.high"] <- "ci_upper"
@@ -263,9 +263,11 @@ print.journal_table <- function(x, ...) {
     df <- tidy_causal(m, conf_level = conf_level, add_model_info = FALSE)
   }
   z <- stats::qnorm(1 - (1 - conf_level) / 2)
-  if (is.null(df$t_stat) && !is.null(df$std_error)) df$t_stat <- df$estimate / df$std_error
-  if (is.null(df$p_value) && !is.null(df$t_stat)) df$p_value <- 2 * stats::pnorm(-abs(df$t_stat))
-  if (is.null(df$ci_lower) && !is.null(df$std_error)) {
+  # by exact name: `$` on a data frame matches partially (p_value_adj)
+  has <- function(v) v %in% names(df)
+  if (!has("t_stat") && has("std_error")) df$t_stat <- df$estimate / df$std_error
+  if (!has("p_value") && has("t_stat")) df$p_value <- 2 * stats::pnorm(-abs(df$t_stat))
+  if (!has("ci_lower") && has("std_error")) {
     df$ci_lower <- df$estimate - z * df$std_error
     df$ci_upper <- df$estimate + z * df$std_error
   }
@@ -283,6 +285,11 @@ print.journal_table <- function(x, ...) {
       if (inherits(m, "fixest")) unname(fixest::r2(m, "ar2")) else summary(m)$adj.r.squared
     }
   ), error = function(e) NA_real_)
+  # classes without summary()$r.squared often report it through glance()
+  if (is.null(out) || length(out) != 1 || is.na(out)) {
+    gl <- .broom_call("glance", m)
+    out <- if (!is.null(gl) && stat %in% names(gl)) gl[[stat]][1]
+  }
   if (is.null(out) || length(out) != 1) NA_real_ else as.numeric(out)
 }
 

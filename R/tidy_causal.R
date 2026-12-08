@@ -14,6 +14,10 @@
 #'     \item \code{causal_forest} (from \pkg{grf})
 #'     \item \code{synthdid_estimate} (from \pkg{synthdid})
 #'     \item Named numeric list with \code{estimate} and \code{se} elements
+#'     \item Any class with its own \pkg{broom} \code{tidy()} method (for
+#'       example \pkg{eventstudyfin} results), used as that package reports
+#'       it
+#'     \item Otherwise, any class with \code{coef()} and \code{vcov()}
 #'   }
 #' @param term Character or \code{NULL}. Specific term/coefficient to extract.
 #'   If \code{NULL}, extracts all available terms.
@@ -221,6 +225,32 @@ tidy_causal <- function(model,
     ))
   }
 
+  # A package's own tidy() method carries its standard errors (robust,
+  # clustered) and degrees of freedom, which coef()/vcov() with normal
+  # p-values would lose.
+  td <- .broom_call("tidy", model, conf.int = TRUE, conf.level = conf_level)
+  if (!is.null(td) && all(c("term", "estimate", "std.error") %in% names(td))) {
+    td <- as.data.frame(td)
+    if (!is.null(term)) td <- td[td$term %in% term, , drop = FALSE]
+    has <- function(v) v %in% names(td)
+    se  <- td$std.error
+    t_s <- if (has("statistic")) td$statistic else td$estimate / se
+    n_obs <- tryCatch(stats::nobs(model), error = function(e) NA_integer_)
+    return(data.frame(
+      term        = td$term,
+      estimate    = td$estimate,
+      std_error   = se,
+      t_stat      = t_s,
+      p_value     = if (has("p.value")) td$p.value else 2 * stats::pnorm(-abs(t_s)),
+      ci_lower    = if (has("conf.low")) td$conf.low else td$estimate - z_crit * se,
+      ci_upper    = if (has("conf.high")) td$conf.high else td$estimate + z_crit * se,
+      n_obs       = if (length(n_obs) == 1) n_obs else NA_integer_,
+      model_class = model_class,
+      row.names   = NULL,
+      stringsAsFactors = FALSE
+    ))
+  }
+
   # Fallback: try generic coef/vcov
   tryCatch({
     cf <- stats::coef(model)
@@ -249,4 +279,16 @@ tidy_causal <- function(model,
     stop("Cannot extract tidy output from model of class '",
          model_class, "': ", e$message, call. = FALSE)
   })
+}
+
+# The object's own broom tidy()/glance() method, or NULL. broom's default
+# methods are skipped: they guess at structure the object does not declare.
+.broom_call <- function(verb, model, ...) {
+  if (!requireNamespace("broom", quietly = TRUE)) return(NULL)
+  own <- vapply(class(model), function(cl) {
+    !is.null(utils::getS3method(verb, cl, optional = TRUE, envir = asNamespace("broom")))
+  }, logical(1))
+  if (!any(own)) return(NULL)
+  f <- switch(verb, tidy = broom::tidy, glance = broom::glance)
+  tryCatch(f(model, ...), error = function(e) NULL)
 }

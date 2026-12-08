@@ -16,6 +16,10 @@ tidy_causal(model, term = NULL, conf_level = 0.95, add_model_info = TRUE)
 \item \code{causal_forest} (from \pkg{grf})
 \item \code{synthdid_estimate} (from \pkg{synthdid})
 \item Named numeric list with \code{estimate} and \code{se} elements
+\item Any class with its own \pkg{broom} \code{tidy()} method (for
+example \pkg{eventstudyfin} results), used as that package reports
+it
+\item Otherwise, any class with \code{coef()} and \code{vcov()}
 }}
 
 \item{term}{Character or \code{NULL}. Specific term/coefficient to extract.

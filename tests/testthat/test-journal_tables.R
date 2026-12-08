@@ -144,3 +144,31 @@ test_that("Journal of Management reports exact p-values with two decimals", {
   expect_equal(jmgt$caption$text, "Table 1\nResults")
   expect_equal(journal_style("jmgt")$table$digits, 2L)
 })
+
+test_that("a model's own broom methods supply its estimates and fit statistics", {
+  skip_if_not_installed("broom")
+  m <- structure(list(), class = "cv_broom_model")
+  registerS3method("tidy", "cv_broom_model", function(x, ...) {
+    dplyr::tibble(
+      term = c("a", "b"), estimate = c(1, 2), std.error = c(0.5, 0.25),
+      statistic = c(2, 8), df = 30, p.value = c(0.054, 0.0001)
+    )
+  }, envir = asNamespace("generics"))
+  registerS3method("glance", "cv_broom_model", function(x, ...) {
+    dplyr::tibble(nobs = 32L, r.squared = 0.41, model = "fake")
+  }, envir = asNamespace("generics"))
+  td <- tidy_causal(m)
+  expect_equal(td$std_error, c(0.5, 0.25))
+  expect_equal(td$p_value, c(0.054, 0.0001)) # the method's own, not normal p-values
+  jt <- journal_table(m, "aer", gof = c("nobs", "r.squared"))
+  t <- journal_style("aer")$table
+  expect_equal(unname(jt$body[jt$body[, 1] == "Observations", 2]), "32")
+  expect_equal(unname(jt$body[jt$body[, 1] == "R-squared", 2]), causalverse:::.jfmt(0.41, t$digits, t$leading_zero, bounded = TRUE))
+})
+
+test_that("tidy tibbles go in without warnings and columns match by exact name", {
+  tb <- dplyr::tibble(term = "a", estimate = 1, std.error = 0.5)
+  expect_no_warning(journal_table(tb, "aer"), message = "uninitialised")
+  df <- data.frame(term = "a", estimate = 1, std_error = 0.5, p_value_adj = 0.9)
+  expect_equal(causalverse:::.jt_tidy_one(df, 0.95)$p_value, 2 * stats::pnorm(-2))
+})
