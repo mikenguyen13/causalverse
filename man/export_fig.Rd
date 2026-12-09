@@ -50,8 +50,8 @@ manuscript: the journal's production formats).}
 
 \item{notes}{Figure notes, written under the caption.}
 
-\item{alt_text}{Alt text. Required by OUP journals (RFS, RoF, QJE, REStud)
-and TAR; a warning is given when it is missing.}
+\item{alt_text}{Alt text. Required by OUP journals (RFS, RoF, QJE, REStud),
+INFORMS journals, JPE and TAR; a warning is given when it is missing.}
 
 \item{content}{\code{"line_art"} (charts; default), \code{"combination"} or
 \code{"halftone"} (photographs). Sets the resolution of raster formats.}
