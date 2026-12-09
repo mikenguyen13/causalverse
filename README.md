@@ -107,7 +107,7 @@ install_backends("rd")      # install just RD packages
 
 ## Use this package in your AI assistant
 
-Ask questions about causalverse in Claude, Cursor, VS Code, or ChatGPT, with answers that cite the section. The documentation of causalverse, including its vignettes and function reference, is indexed by the [Research Methods Library](https://research-methods-mcp.vercel.app/), a Model Context Protocol (MCP) server that makes it available to AI assistants. Given a research question, an assistant connected to the server recommends candidate study designs, states their identifying assumptions, returns runnable R and Python code, and cites the sections of this package's documentation and of the author's other works on which each answer draws. Access is free and requires no account or API key.
+Ask questions about causalverse in Claude, ChatGPT, Gemini, Copilot, Cursor, or any assistant that supports MCP, with answers that cite the section. The documentation of causalverse, including its vignettes and function reference, is indexed by the [Research Methods Library](https://research-methods-mcp.vercel.app/), a Model Context Protocol (MCP) server that makes it available to AI assistants. Given a research question, an assistant connected to the server recommends candidate study designs, states their identifying assumptions, returns runnable R and Python code, and cites the sections of this package's documentation and of the author's other works on which each answer draws. Access is free and requires no account or API key.
 
 **Endpoint:** `https://research-methods-mcp.vercel.app/mcp?src=book-causalverse`
 
@@ -115,11 +115,15 @@ Ask questions about causalverse in Claude, Cursor, VS Code, or ChatGPT, with ans
 [![Install in VS Code](https://img.shields.io/badge/VS_Code-Install_server-0098FF?logo=visualstudiocode&logoColor=white)](https://insiders.vscode.dev/redirect/mcp/install?name=research-methods&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fresearch-methods-mcp.vercel.app%2Fmcp%3Fsrc%3Dbook-causalverse%22%7D)
 
 - **Claude** (web, desktop, and mobile): Settings → Connectors → **Add custom connector**; enter the endpoint.
+- **ChatGPT** (web, paid plans): Settings → Apps → Advanced: turn on developer mode, then create a connector with the endpoint and no authentication.
+- **Gemini** (gemini.google.com): Settings → Connectors → Custom; enter the endpoint.
+- **Le Chat, Perplexity, Copilot Studio:** add a custom MCP connector with the endpoint and no authentication.
 - **Claude Code:** `claude mcp add --transport http research-methods "https://research-methods-mcp.vercel.app/mcp?src=book-causalverse"`
-- **ChatGPT:** Settings → enable developer mode → add a custom connector of type MCP server with the endpoint and no authentication.
+- **Gemini CLI:** `gemini mcp add --transport http research-methods "https://research-methods-mcp.vercel.app/mcp?src=book-causalverse"`
+- **Codex:** `codex mcp add research-methods --url "https://research-methods-mcp.vercel.app/mcp?src=book-causalverse"`
 - **Cursor** and **Visual Studio Code:** use the buttons above.
 
-Configuration for other MCP clients is described on the [server's website](https://research-methods-mcp.vercel.app/).
+Windsurf, Zed, and other MCP clients are covered on the [server's setup page](https://research-methods-mcp.vercel.app/?src=book-causalverse#setup).
 
 ## Quick Examples
 
