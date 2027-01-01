@@ -1,13 +1,14 @@
-APA members—Renew your membership for 2027. Don't miss out.
+APA’s Center for Behavioral Science and AI names Founding Supporters: Anthropic, Google, Microsoft, OpenAI. Read more
+APA members—Renew your membership for 2027. Don’t miss out.
 Submission guidelines
 Table of contents
 Prior to submission, please carefully read and follow all submission guidelines. Manuscripts that do not conform to the submission guidelines may be returned without review.
 Before you begin
-Prior to submission, please carefully read and follow the submission guidelines detailed below. Manuscripts that do not conform to the submission guidelines may be returned without review.
+Prior to submission, please carefully read and follow the submission guidelines. Manuscripts that do not conform to the submission guidelines may be returned without review.
 Submissions are handled only through our Editorial Manager platformopens in new window, and the only official journal website is through APA. If you believe you interacted with a fraudulent website for this journal, please email APA Journalsopens in new window. Review our resource for authors for more information on identifying predatory journals.
 Submission
 The completion of a submission checklist that signifies that authors have read this material and agree to adhere to the guidelines is required as part of the submission upload process (authors can find this checklist in the "Additional Information" section). If you need to include a data transparency appendix, please append this as the last page of your manuscript file. Revisions should also include the data transparency appendix and include any necessary updates based on the revisions.
-To submit to the editorial office of Mo Wang, please submit manuscripts electronically through the Manuscript Submission Portal in Microsoft Word (.docx) or LaTex (.tex) as a zip file with an accompanied Portable Document Format (.pdf) of the manuscript file.
+To submit to the editorial office of Mo Wang, please submit manuscripts electronically through the Manuscript Submission Portal in Microsoft Word (.docx) or LaTex (.tex) as a zip file with an accompanying Portable Document Format (.pdf) of the manuscript file.
 Prepare manuscripts according to the Publication Manual of the American Psychological Association using the 7th edition. Manuscripts may be copyedited for bias-free language (see Chapter 5 of the Publication Manual and APA’s Brief Guide to Bias-Free and Inclusive Languageopens in new window). APA Style and Grammar Guidelines for the 7th edition are available.
 Submit Manuscriptopens in new window
 Mo Wang, editorUniversity of Florida
@@ -64,12 +65,12 @@ When providing information in the paper itself and/or in the appendix, authors s
 For more information on APA's data policies, please see "Duplicate and Piecemeal Publication of Data," APA Publication Manual (Section 1.16, 7th Edition, p. 17–20).
 Access data transparency appendix examples.
 Transparency and openness
-APA endorses the Transparency and Openness Promotion (TOP) Guidelines by a community working group in conjunction with the Center for Open Science (Nosek et al. 2015opens in new window). All articles submitted to the Journal of Applied Psychology must, at a minimum, adhere to the TOP levels as noted in the list below, which details the domains of research planning and reporting, the TOP level required, and a brief description of the journal’s policy. Submissions that do not include (1) qualitative, quantitative, or simulated data, (2) a systematic narrative or meta-analytic review of the literature, or (3) re-analysis of existing data must also include a statement that TOP guidelines related to data sharing, code sharing, hypotheses preregistration, analysis preregistration, and materials sharing are not applicable and why. All articles must comply with the TOP guideline of citing any materials not original to the submitted work.
+APA endorses the Transparency and Openness Promotion (TOP) Guidelines by a community working group in conjunction with the Center for Open Science (Nosek et al. 2015opens in new window). All articles submitted to the Journal of Applied Psychology must, at a minimum, adhere to the TOP levels as noted in the list, which details the domains of research planning and reporting, the TOP level required, and a brief description of the journal’s policy. Submissions that do not include (1) qualitative, quantitative, or simulated data, (2) a systematic narrative or meta-analytic review of the literature, or (3) re-analysis of existing data must also include a statement that TOP guidelines related to data sharing, code sharing, hypotheses preregistration, analysis preregistration, and materials sharing are not applicable and why. All articles must comply with the TOP guideline of citing any materials not original to the submitted work.
 Citation: Level 2, Requirement—All data, program code, and other methods not original to the submitted work (developed by others) must be cited in the text and listed in the References section.
 Data Transparency: Level 1, Disclosure—Article states whether or not the raw and/or processed data on which study conclusions are based are posted to a trusted repository and, if so, how to access the data.
 Analytic Methods (Code) Transparency: Level 1, Disclosure—Article states whether or not the computer code or syntax needed to reproduce analyses in an article is posted to a trusted repository and if so, how to access it.
 Research Materials Transparency: Level 1, Disclosure—Article states whether materials described in the Method section are posted to a trusted repository and, if so, how to access them. It is strongly encouraged to include online supplements for study materials.
-Design and Analysis Transparency (Reporting Standards): Level 2, Requirement—Article must follow the Journal of Applied Psychology methods checklist (PDF, 114KB)opens in new window and all relevant aspects of the APA Style Journal Reporting Standards (JARS).
+Design and Analysis Transparency (Reporting Standards): Level 2, Requirement—Article must follow the Journal of Applied Psychology methods checklist (PDF, 114KB) opens in new window and all relevant aspects of the APA Style Journal Reporting Standards (JARS).
 Study Preregistration: Level 2, Requirement—Article states whether the study design and (if applicable) hypotheses of any of the work reported was preregistered and, if so, how to access it. Access to a masked version of the preregistered materials must be available at submission via stable link or supplemental material.
 Analysis Plan Preregistration: Level 2, Requirement—Article states whether any of the work reported was preregistered with an analysis plan and, if so, how to access it. Access to a masked version of the preregistered analysis plan must be available at submission via stable link or supplemental material.
 Authors must include a brief (one short paragraph) subsection in the method description titled “Transparency and openness” that indicates how they complied with the TOP guidelines adopted at the Journal of Applied Psychology.
@@ -114,7 +115,7 @@ Methodological reporting guidelines and checklists
 In an effort to enhance transparency, reproducibility, and replicability, we have developed methodological reporting guidelines and checklists for the Journal of Applied Psychology (PDF, 114KB)opens in new window that authors should follow (as appropriate for their submitted work) when preparing manuscripts for submission to the Journal of Applied Psychology. Not following the methodological reporting guidelines and checklists (PDF, 114KB)opens in new window can lead to desk rejection of the submitted manuscript.Authors should also consult the APA Style Journal Article Reporting Standardsopens in new window (JARS) for quantitativeopens in new window, qualitativeopens in new window, and mixed methods researchopens in new window.
 Authors should review the new Journal Article Reporting Standards for Race, Ethnicity, and Cultureopens in new window (JARS–REC). Meant for all authors, regardless of research topic, JARS–REC include standards for all stages of research and manuscript writing.
 For more, see the Guidance for Authors sections of the table (PDF, 184KB)opens in new window.
-Below are additional instructions regarding the preparation of display equations, computer code, and tables.
+Additional instructions are provided regarding the preparation of display equations, computer code, and tables.
 Display equations
 We strongly encourage you to use MathType (third-party software) or Equation Editor 3.0 (built into pre-2007 versions of Word) to construct your equations, rather than the equation support that is built into Word 2007 and Word 2010. Equations composed with the built-in Word 2007/Word 2010 equation support are converted to low-resolution graphics when they enter the production process and must be rekeyed by the typesetter, which may introduce errors.
 To construct your equations with MathType or Equation Editor 3.0:
@@ -144,12 +145,12 @@ McCauley, S. M., & Christiansen, M. H. (2019). Language learning as language use
 Authored book
 Brown, L. S. (2018). Feminist therapy (2nd ed.). American Psychological Association. https://doi.org/10.1037/0000092-000opens in new window
 Chapter in an edited book
-Balsam, K. F., Martell, C. R., Jones. K. P., Safren, S. A. (2019). Affirmative cognitive behavior therapy with sexual and gender minority people. In G. Y. Iwamasa & P. A. Hays (Eds.), Culturally responsive cognitive behavior therapy: Practice and supervision (2nd ed., pp. 287–314). American Psychological Association. https://doi.org/10.1037/0000119-012opens in new window
+Balsam, K. F., Martell, C. R., Jones. K. P., & Safren, S. A. (2019). Affirmative cognitive behavior therapy with sexual and gender minority people. In G. Y. Iwamasa & P. A. Hays (Eds.), Culturally responsive cognitive behavior therapy: Practice and supervision (2nd ed., pp. 287–314). American Psychological Association. https://doi.org/10.1037/0000119-012opens in new window
 Data set citation
 Alegria, M., Jackson, J. S., Kessler, R. C., & Takeuchi, D. (2016). Collaborative Psychiatric Epidemiology Surveys (CPES), 2001–2003 [Data set]. Inter-university Consortium for Political and Social Research. https://doi.org/10.3886/ICPSR20240.v8opens in new window
 Software/Code citation
 Viechtbauer, W. (2010). Conducting meta-analyses in R with the metafor package. Journal of Statistical Software, 36(3), 1–48. https://www.jstatsoft.org/v36/i03/opens in new window
-Wickham, H. et al., (2019). Welcome to the tidyverse. Journal of Open Source Software, 4(43), 1686, https://doi.org/10.21105/joss.01686opens in new window
+Wickham, H., Averick, M., Bryan, J., Chang, W., D’Agostino McGowan, L., François, R., Grolemund, G., Hayes, A., Henry, L., Hester, J., Kuhn, M., Lin Pedersen, T., Miller, E., Milton Bache, S., Müller, K., Ooms, J., Robinson, D., Seidel, D. P., Spinu, V., . . . Yutani, H. (2019). Welcome to the tidyverse. The Journal of Open Source Software, 4(43), Article 1686. https://doi.org/10.21105/joss.01686opens in new window
 All data, program code, and other methods must be appropriately cited in the text and listed in the references section.
 Tables and figures
 Tables
@@ -160,10 +161,10 @@ Resolution
 All color line art and halftones: 300 DPI
 Black and white line tone and gray halftone images: 600 DPI
 Line weights
-Adobe Photoshop images
+Adobe Photoshop images Color (RGB, CMYK) images: 2 pixels Grayscale images: 4 pixels
 Color (RGB, CMYK) images: 2 pixels
 Grayscale images: 4 pixels
-Adobe Illustrator Images
+Adobe Illustrator Images Stroke weight: 0.5 points
 Stroke weight: 0.5 points
 APA offers authors the option to publish their figures online in color without the costs associated with print publication of color figures.
 The same caption will appear on both the online (color) and print (black and white) versions. To ensure that the figure can be understood in both formats, authors should add alternative wording (e.g., “the red (dark gray) bars represent”) as needed.
@@ -196,7 +197,7 @@ Peer review
 A key convention in the publication of research is the peer review process, in which the quality and potential contribution of each manuscript is evaluated by one's peers in the scientific community. Like other scientific journals, APA journals utilize a peer review process to guide manuscript selection and publication decisions.
 APA PEER REVIEW PRACTICES
 Prior dissemination
-In light of changing patterns of scientific knowledge dissemination, APA requires authors to provide information on prior dissemination of the data and narrative interpretations of the data/research appearing in the manuscript (e.g., if some or all were presented at a conference or meeting, posted on a listserv, shared on a website, including academic social networks like ResearchGate, etc.). This information (2–4 sentences) must be provided as part of the author note.
+In light of changing patterns of scientific knowledge dissemination, APA requires authors to provide information on prior dissemination of the data and narrative interpretations of the data/research appearing in the manuscript (e.g., if some or all were presented at a conference or meeting, posted on a LISTSERV, shared on a website, including academic social networks like ResearchGate, etc.). This information (2–4 sentences) must be provided as part of the author note.
 Concurrent consideration
 APA policy prohibits an author from submitting the same manuscript for concurrent consideration by two or more publications.
 Conflicts of interest
@@ -232,4 +233,3 @@ APA Ethical Principles and Code of Conduct
 Other information
 See APA’s Publishing Policies page for more information on publication policies, including information on author contributorship and responsibilities of authors, author name changes after publication, the use of generative artificial intelligence, funder information and conflict-of-interest disclosures, duplicate publication, data publication and reuse, and preprints.
 Visit the Journals Publishing Resource Center for more resources for writing, reviewing, and editing articles for publishing in APA journals.
-Share this page
