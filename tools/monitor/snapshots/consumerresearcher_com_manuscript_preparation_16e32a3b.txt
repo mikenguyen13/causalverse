@@ -1,15 +1,15 @@
 JCR manuscripts are judged not only on the depth and scope of the ideas presented but also on whether they can be read and understood by our readers. Our subscribers have varied backgrounds, so gear your manuscript to an interdisciplinary audience.
-We do not preview abstracts or provide pre-submission assessments of the suitability of manuscripts for possible publication. Please read the journal and our guidance on appropriate manuscripts to familiarize yourself with the types of manuscripts we publish.
-All manuscripts must be submitted in ScholarOne (we cannot process or comment on manuscripts sent via mail or email) and all submissions must be provided in English (we are unable to process submissions in other languages or provide translation services). Review the instructions on this page carefully prior to submission to ensure adherence to all requirements.
+Prior to submitting your manuscript to the journal, please read the journal to familiarize yourself with the types of manuscripts we publish and review our guidance on appropriate manuscripts and the criteria used to evaluate different types of manuscripts.
+We do not preview abstracts or provide pre-submission assessments of the suitability of manuscripts for possible publication. All manuscripts must be submitted in ScholarOne (we cannot process or comment on manuscripts sent via mail or email) and all submissions must be provided in English (we are unable to process submissions in other languages or provide translation services). Review the instructions on this page carefully prior to submission to ensure adherence to all requirements.
 Also review our policies on research ethics, transparency, and open science (revised September 24, 2026) and note the following requirements for all submissions:
 In the spirit of open science, JCR requires, by default, that anonymized data be made available to the review team and, once the manuscript is accepted, to readers. The preferred method to share data is via a third-party repository (e.g., Dataverse).
 Authors must include a data and materials availability statement in the manuscript that provides information on data availability and access. This statement should outline where the data can be found (by including a link to the data) or, if data cannot be made publicly available, explain why the data cannot be made available. If you are sharing a link to your data files and study materials, ensure it is completely anonymized.
 Authors must provide a data collection statement during Step 6 of the submission process (do not include the data collection statement in the manuscript during the review process).
-Authors must disclose use of AI in the project, as per Oxford University Press and JCR’s AI Use and Disclosure Policy.
+Authors must disclose the use of Generative AI in the project, as required by the Policy on AI Use and Disclosure for OUP Journals Authors and the additional JCR-Specific AI Guidelines.
 If you are submitting an invited revision, please also review our additional instructions for invited revisions.
 If your submission is not an invited revision but you have submitted any version of the manuscript previously or there is significant overlap with any of your prior submissions to JCR, you must disclose all prior related submissions.
 If your submission is related to any manuscripts by one or more of the authors that are already published, under review, or in preparation for submission to another journal, you must disclose all overlapping publications.
-Policies and requirements may change; authors must adhere to the guidelines effective at the time of submission. Staff will review your submission for adherence to all requirements and will return incomplete submissions until all required information has been provided.
+Policies and requirements may change; all authors must adhere to the guidelines effective at the time of submission. Staff will review your submission for adherence to all requirements and will return incomplete submissions until all required information has been provided.
 Correspondence
 Permissions
 Cover Letter
@@ -97,10 +97,10 @@ Full name
 Email address
 Current position
 Current affiliation (i.e., department and university/institution)
+The author note must also include a sentence designating the corresponding author (e.g., “Address all correspondence to Annabelle L. Arthur”).
 Additionally, provide the following information as applicable:
 Acknowledgments of financial, technical, or other assistance
-Authors must disclose the use of AI in the project, as per Oxford University Press and JCR’s AI Use and Disclosure Policy.
-A sentence designating the corresponding author (e.g., “Address all correspondence to Annabelle L. Arthur”).
+Disclose the use of Generative AI in the project, as required by the Policy on AI Use and Disclosure for OUP Journals Authors and the additional JCR-Specific AI Guidelines
 Note:
 The author names and order listed in the author note MUST match the author information added to the system (during Step 4 for new submissions and Step 5 for revisions)
 Verify the order of author names and update the author note with each revision (this provides the journal with an authorship record for each submission as contact and affiliation details listed in ScholarOne user profiles may change later)

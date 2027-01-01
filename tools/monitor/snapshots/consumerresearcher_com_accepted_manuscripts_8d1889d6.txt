@@ -8,6 +8,7 @@ Before submitting your final files, also review the following guidelines regardi
 Correspondence
 Permissions
 Research Ethics, Transparency, and Open Science
+AI Use and Disclosure
 Licensing and Advance Access
 Open Access
 Proofs
@@ -75,7 +76,7 @@ Complete address (including city, state/province, and country)
 The author note must also include a sentence designating the corresponding author (e.g., “Address all correspondence to Annabelle L. Arthur”).
 Additionally, provide the following additional information as applicable:
 Acknowledgments of financial, technical, or other assistance
-Disclose the use of AI (e.g., to help generate content or images, write code, process data, or for translation); artificial intelligence (AI) tools such as ChatGPT do not qualify as authors but use of these tools should be acknowledged
+Disclose the use of Generative AI in the project, as required by the Policy on AI Use and Disclosure for OUP Journals Authors and the additional JCR-Specific AI Guidelines
 If you have a web appendix: A sentence explaining that supplementary materials are included (e.g., “Supplementary materials are included in the web appendix accompanying the online version of this article”)
 If you wish to be considered for the Ferber Award: A sentence stating that the manuscript is based on the lead author’s dissertation
 Note:
@@ -261,6 +262,8 @@ Data Collection Statement
 Data and Study Materials Maintenance Policy
 Plagiarism Check
 Author Misconduct Policy
+AI Use and Disclosure
+Authors must disclose the use of Generative AI in the project, as required by the Policy on AI Use and Disclosure for OUP Journals Authors and the additional JCR-Specific AI Guidelines.
 Licensing and Advance Access
 The editorial office will forward the files to OUP after all required materials have been provided.
 After the editorial office has completed processing, the corresponding author will receive an email from [email protected] (within two business days) with the DOI and instructions to complete the publication license.
@@ -274,16 +277,17 @@ Note: Authors should contact [email protected] with any questions regarding lice
 Open Access
 JCR is a hybrid open access journal and authors may choose to pay an open access fee to make their accepted manuscript freely available online.
 As part of the licensing process, you will be asked to indicate whether or not you wish to pay for open access.
-You may also be eligible to publish your article open access for no charge if the corresponding author’s institution participates in a Read and Publish Agreement. As noted in the correspondence section above, OUP policy limits changes in authorship. After the accepted manuscript is sent to production, changing the designated corresponding author is permitted only when there is a substantive reason to do so (OUP’s ethics team determines this; not the journal). Changing the corresponding author in order to access Read and Publish funding will not be possible.
+You may also be eligible to publish your article open access for no charge if the corresponding author’s institution participates in a Read and Publish Agreement.
+However, as noted in the correspondence section above, OUP policy limits changes in authorship and changing the corresponding author in order to access Read and Publish funding will not be possible. After the accepted manuscript is sent to production, changing the designated corresponding author is permitted only when there is a substantive reason to do so (OUP’s ethics team determines this; not the journal).
 OUP’s website has additional information on open access publishing and compliance with funder policies when publishing your article.
 Note: Authors should contact [email protected] with any questions regarding licensing. Payment of open access fees and assistance with funder compliance is handled entirely by OUP. Editorial office staff are unable to assist with payment and funder compliance.
 Proofs
 Approximately two weeks after submitting the publication license, the corresponding author will receive an email with a link to OUP’s online proofing system and instructions for submitting corrections to the manuscript proof.
-The copyeditor and typesetter will make corrections and modifications to the manuscript, so it is imperative to review the proof very carefully. The corresponding author should submit corrections and respond to queries on the proof within three business days. To avoid publication delays and ensure that the article is published with your corrections, please adhere to this timeframe and respond to all queries. If you expect to be away from email and unable to receive your proof, or if you need extra time to review your proof, notify the editorial office.
-Changes contradicting journal style cannot be made and are restricted to typos, formatting, or factual errors.
-After the corrections are provided, the final version of your article will publish and remain on Advance Access (labeled as a CORRECTED PROOF) until it publishes to an issue.
+The corresponding author should submit corrections and respond to queries on the proof within three business days. To avoid publication delays and ensure that the article is published with your corrections, please adhere to this timeframe and respond to all queries. If you need extra time to review your proof, notify the editorial office.
+The copyeditor and the typesetter will make corrections and modifications to the manuscript, so it is imperative to review the proof very carefully. However, changes are restricted to typos, formatting, or factual errors. Changes contradicting journal style cannot be made.
+After the corrections are provided, the final version of your article will publish and remain on Advance Access until it publishes to an issue.
 OUP’s website has additional information about proofing and the publication process.
-Note: Only the manuscript will be copyedited and typeset. The web appendix will be published almost exactly as provided and changes cannot be made to the web appendix during the proofing process.
+Note: Only the manuscript will be copyedited and typeset. The web appendix will be published almost exactly as provided.
 Post-Publication Updates
 Per OUP policy, any changes to your article after publication of the corrected proof will be accompanied by a formal correction notice published with a separate DOI that links to the original article (this includes articles on Advance Access that have not yet published to an issue).
 Changes to content published within the last 12 months will be made directly to the original, where possible. However, any changes to older content will be explained in the linked correction notice only.
@@ -294,4 +298,4 @@ After the corrected proof publishes online, the corresponding author will receiv
 JCR has a 12-month embargo period for accepted manuscripts. Authors should review the author self-archiving policy before posting versions of their work on their website, their institution’s website, or other repositories.
 Due to the complexity of copyright matters, all queries related to publication rights and permissions are handled by OUP. Editorial office staff are unable to advise on publication rights and permissions.
 Information regarding publication rights and permissions for reuse or republication of JCR content is available on OUP’s website.
-If you have any questions, please contact the editorial office.
+If you have any quesions, please contact the editorial office.
